@@ -1,0 +1,86 @@
+[
+  {
+    "id": "op-basic-01",
+    "title": "基本操作题：计算平均分",
+    "type": "basic",
+    "score": 5,
+    "prompt": "从标准输入读取若干行，每行一个数字（整数或小数），行数不少于 1。\n\n输出这些数字的平均值，保留 **2 位小数**（四舍五入）。\n\n例如输入：\n\n```\n90\n80\n70\n```\n\n输出：\n\n```\n80.00\n```\n\n提示：可用 `sys.stdin` 逐行读取，或反复调用 `input()` 直到 EOF；用 `format(值, '.2f')` 控制小数位。",
+    "tests": [
+      { "stdin": "90\n80\n70\n", "expect": "80.00" },
+      { "stdin": "100\n95\n", "expect": "97.50" },
+      { "stdin": "60\n", "expect": "60.00" }
+    ],
+    "reference": "import sys\n\nlines = [line.strip() for line in sys.stdin if line.strip() != \"\"]\nnums = [float(x) for x in lines]\navg = sum(nums) / len(nums)\nprint(format(avg, \".2f\"))",
+    "explain": "先过滤空行，把所有行转成 float，再用 sum/len 求平均。注意 format 的 .2f 会自动四舍五入。"
+  },
+  {
+    "id": "op-basic-02",
+    "title": "基本操作题：累加与奇数和",
+    "type": "basic",
+    "score": 5,
+    "prompt": "从标准输入读取一个正整数 n（单独一行）。\n\n输出两行：\n1. 1 到 n 所有整数的和；\n2. 1 到 n 所有奇数的和。\n\n例如输入 `10`，输出：\n\n```\n55\n25\n```\n\n提示：用一个 `for` 循环同时累加两个变量。",
+    "tests": [
+      { "stdin": "10\n", "expect": "55\n25" },
+      { "stdin": "1\n", "expect": "1\n1" },
+      { "stdin": "5\n", "expect": "15\n9" }
+    ],
+    "reference": "n = int(input())\n\ntotal = 0\nodd = 0\nfor i in range(1, n + 1):\n    total += i\n    if i % 2 == 1:\n        odd += i\n\nprint(total)\nprint(odd)",
+    "explain": "range(1, n+1) 正好覆盖 1 到 n；奇数判断用 i % 2 == 1。"
+  },
+  {
+    "id": "op-basic-03",
+    "title": "基本操作题：字符串基本处理",
+    "type": "basic",
+    "score": 5,
+    "prompt": "从标准输入读取一行字符串（可能包含空格，但首尾不含多余空白）。\n\n依次输出三行：\n1. 字符串的长度（字符个数，空格也计入）；\n2. 全部转换为大写的结果；\n3. 字符串反转后的结果。\n\n例如输入 `hello`，输出：\n\n```\n5\nHELLO\nolleh\n```\n\n提示：长度用 `len()`，大写用 `upper()`，反转用切片 `s[::-1]`。",
+    "tests": [
+      { "stdin": "hello\n", "expect": "5\nHELLO\nolleh" },
+      { "stdin": "abcd\n", "expect": "4\nABCD\ndcba" },
+      { "stdin": "Py\n", "expect": "2\nPY\nyP" }
+    ],
+    "reference": "s = input().strip()\n\nprint(len(s))\nprint(s.upper())\nprint(s[::-1])",
+    "explain": "input() 本身已经是字符串，strip 去掉首尾空白；s[::-1] 是步长为 -1 的切片，得到反转串。"
+  },
+  {
+    "id": "op-simple-01",
+    "title": "简单应用题：整数的最值与平均",
+    "type": "simple",
+    "score": 10,
+    "prompt": "从标准输入读取数据：第一行是整数 n（n ≥ 1），接下来 n 行每行一个整数。\n\n输出三行：\n1. 这 n 个整数中的最大值；\n2. 最小值；\n3. 平均值，保留 2 位小数。\n\n例如输入：\n\n```\n4\n3\n8\n2\n7\n```\n\n输出：\n\n```\n8\n2\n5.00\n```",
+    "tests": [
+      { "stdin": "4\n3\n8\n2\n7\n", "expect": "8\n2\n5.00" },
+      { "stdin": "3\n-5\n-2\n-9\n", "expect": "-2\n-9\n-5.33" },
+      { "stdin": "1\n42\n", "expect": "42\n42\n42.00" }
+    ],
+    "reference": "n = int(input())\nnums = [int(input()) for _ in range(n)]\n\nprint(max(nums))\nprint(min(nums))\nprint(format(sum(nums) / len(nums), \".2f\"))",
+    "explain": "先用列表推导读取 n 个整数，再分别用 max/min/sum。第三个测试检验负数和整数除法的四舍五入：(-5-2-9)/3 = -16/3 = -5.333… → -5.33。"
+  },
+  {
+    "id": "op-simple-02",
+    "title": "简单应用题：成绩等级统计",
+    "type": "simple",
+    "score": 15,
+    "prompt": "第一行输入整数 n（学生人数），接下来 n 行每行是「姓名 分数」，姓名与分数之间用空格分隔。\n\n输出两行：\n1. 及格人数（分数 ≥ 60）；\n2. 所有不及格学生的姓名，按输入顺序用单个空格连接；如果没有人不及格，输出 `无`。\n\n例如输入：\n\n```\n3\n张三 90\n李四 55\n王五 60\n```\n\n输出：\n\n```\n2\n李四\n```",
+    "tests": [
+      { "stdin": "3\n张三 90\n李四 55\n王五 60\n", "expect": "2\n李四" },
+      { "stdin": "2\nA 60\nB 61\n", "expect": "2\n无" },
+      { "stdin": "2\nTom 59\nJerry 40\n", "expect": "0\nTom Jerry" }
+    ],
+    "reference": "n = int(input())\n\npassed = 0\nfailed = []\nfor _ in range(n):\n    parts = input().split()\n    name = parts[0]\n    score = int(parts[1])\n    if score >= 60:\n        passed += 1\n    else:\n        failed.append(name)\n\nprint(passed)\nif failed:\n    print(\" \".join(failed))\nelse:\n    print(\"无\")",
+    "explain": "用 split() 拆出姓名和分数；分数转 int 后与 60 比较。输出名单时用空格 join，空名单输出「无」。"
+  },
+  {
+    "id": "op-comp-01",
+    "title": "综合应用题：英文词频统计 Top3",
+    "type": "comprehensive",
+    "score": 20,
+    "prompt": "从标准输入读取多行英文文本（直到 EOF）。\n\n要求：\n- 只把连续的英文字母（A~Z、a~z）看作一个单词，其他字符（空格、标点、数字）都当分隔符；\n- 统计不区分大小写（统一转小写）；\n- 按出现次数**从多到少**排序，次数相同时按单词**字典序升序**；\n- 输出出现次数最多的前 3 个单词，每行格式为 `单词:次数`；如果不同单词不足 3 个，就输出全部。\n\n例如输入：\n\n```\nthe quick brown fox jumps over the lazy dog the end\n```\n\n输出：\n\n```\nthe:3\nbrown:1\ndog:1\n```\n\n提示：可以用 `re.findall(r\"[A-Za-z]+\", text.lower())` 取词；排序 key 写成 `lambda kv: (-kv[1], kv[0])`。",
+    "tests": [
+      { "stdin": "the quick brown fox jumps over the lazy dog the end\n", "expect": "the:3\nbrown:1\ndog:1" },
+      { "stdin": "Hello hello, WORLD! 2024\n", "expect": "hello:2\nworld:1" },
+      { "stdin": "a a a\n", "expect": "a:3" }
+    ],
+    "reference": "import re\nimport sys\n\ntext = sys.stdin.read().lower()\nwords = re.findall(r\"[a-z]+\", text)\n\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\n\nitems = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))\nfor w, c in items[:3]:\n    print(w + \":\" + str(c))",
+    "explain": "先把全文转小写，用正则 [a-z]+ 取出纯字母单词，再手工计数字典。排序用双重 key：次数取负表示降序，单词本身升序。切片 [:3] 自动处理不足 3 个的情况。"
+  }
+]

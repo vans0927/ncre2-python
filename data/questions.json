@@ -1,0 +1,397 @@
+[
+  {
+    "id": "q-pyb-001",
+    "module": "py-basic",
+    "stem": "下面代码的输出是？\n\n```python\nprint(2 ** 3 ** 2)\n```",
+    "options": ["64", "512", "128", "运行时报错"],
+    "answer": 1,
+    "explain": "幂运算 ** 是右结合的，先算 3 ** 2 = 9，再算 2 ** 9 = 512。如果误按左结合会得到 64，这是常见陷阱。"
+  },
+  {
+    "id": "q-pyb-002",
+    "module": "py-basic",
+    "stem": "下面代码的输出是？\n\n```python\nx = 10\nx = \"ten\"\nprint(type(x).__name__)\n```",
+    "options": ["int", "float", "str", "NoneType"],
+    "answer": 2,
+    "explain": "Python 变量是动态类型的，第二次赋值让名字 x 指向字符串 \"ten\"，所以 type(x).__name__ 是 str。变量名本身没有固定类型。"
+  },
+  {
+    "id": "q-pyb-003",
+    "module": "py-basic",
+    "stem": "执行 `print(eval(\"1 + 2 * 3\"))` 的结果是？",
+    "options": ["9", "7", "6", "运行时报错"],
+    "answer": 1,
+    "explain": "eval 把字符串当作 Python 表达式求值，按运算符优先级先算 2 * 3 = 6，再加 1，结果为 7。"
+  },
+  {
+    "id": "q-pyb-004",
+    "module": "py-basic",
+    "stem": "已知 `s = input()`，从键盘输入 3，再执行 `print(s * 2)`，输出是？",
+    "options": ["6", "33", "3 3", "运行时报错"],
+    "answer": 1,
+    "explain": "input() 返回的永远是字符串，s 是 \"3\"。字符串乘以 2 表示重复拼接，得到 \"33\"。若想得到 6 需要先 int(s)。"
+  },
+
+  {
+    "id": "q-pyd-001",
+    "module": "py-datatype",
+    "stem": "下面代码的输出是？\n\n```python\nprint(0.1 + 0.2 == 0.3)\n```",
+    "options": ["True", "False", "0.3", "报错 TypeError"],
+    "answer": 1,
+    "explain": "浮点数用二进制表示，0.1 和 0.2 都不能精确表示，相加得到 0.30000000000000004，与 0.3 不相等，所以是 False。比较浮点应使用 round 或容差。"
+  },
+  {
+    "id": "q-pyd-002",
+    "module": "py-datatype",
+    "stem": "若 `s = \"Python\"`，则 `s[1:4]` 的值是？",
+    "options": ["\"Pyt\"", "\"yth\"", "\"ytho\"", "\"Python\""],
+    "answer": 1,
+    "explain": "切片含头不含尾：下标 1、2、3 分别是 y、t、h，所以结果是 \"yth\"。不要把它想成「从第 1 个开始的 4 个字符」。"
+  },
+  {
+    "id": "q-pyd-003",
+    "module": "py-datatype",
+    "stem": "`\"{:>5}\".format(\"ab\")` 的结果是？",
+    "options": ["\"ab   \"", "\"   ab\"", "\"ab\"", "\"  ab \""],
+    "answer": 1,
+    "explain": "格式说明 >5 表示右对齐，总宽度 5。\"ab\" 占 2 格，前面补 3 个空格，得到 \"   ab\"。"
+  },
+  {
+    "id": "q-pyd-004",
+    "module": "py-datatype",
+    "stem": "执行 `print(\"abc\".find(\"z\"))` 的结果是？",
+    "options": ["0", "-1", "None", "报错 ValueError"],
+    "answer": 1,
+    "explain": "字符串的 find() 找不到子串时返回 -1，不会报错。若要判断是否存在，通常写 if \"z\" in \"abc\"。index() 找不到才会抛 ValueError。"
+  },
+
+  {
+    "id": "q-ctl-001",
+    "module": "py-control",
+    "stem": "下面代码的输出是？\n\n```python\ntotal = 0\nfor i in range(5):\n    if i % 2 == 0:\n        continue\n    total += i\nprint(total)\n```",
+    "options": ["10", "4", "6", "9"],
+    "answer": 1,
+    "explain": "range(5) 得到 0~4，偶数 0、2、4 被 continue 跳过，只累加 1 和 3，总和为 4。"
+  },
+  {
+    "id": "q-ctl-002",
+    "module": "py-control",
+    "stem": "下面代码的输出是？\n\n```python\nn = 3\nwhile n > 0:\n    n -= 1\nelse:\n    print(\"done\", n)\n```",
+    "options": ["什么都不输出", "done 3", "done 0", "done 1"],
+    "answer": 2,
+    "explain": "循环正常结束（不是被 break 打断）时执行 else。n 每次减 1，3→2→1→0 后条件不成立，输出 done 0。"
+  },
+  {
+    "id": "q-ctl-003",
+    "module": "py-control",
+    "stem": "下面代码的输出是？\n\n```python\ntry:\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print(\"A\")\nelse:\n    print(\"B\")\nfinally:\n    print(\"C\")\n```",
+    "options": ["A、B、C 三行", "A、C 两行", "B、C 两行", "只有 A 一行"],
+    "answer": 1,
+    "explain": "10/0 触发 ZeroDivisionError，进入 except 打印 A；因为发生了异常，else 不执行；finally 无论是否异常都会执行，打印 C。所以输出两行 A 和 C。"
+  },
+  {
+    "id": "q-ctl-004",
+    "module": "py-control",
+    "stem": "判断：`for ... else` 中的 else 子句在循环被 break 提前结束时也会执行。",
+    "options": ["正确", "错误", "取决于 range 的步长", "取决于是否有 continue"],
+    "answer": 1,
+    "explain": "else 只在循环自然结束（条件耗尽、没有被 break 打断）时执行。被 break 打断时不执行 else。continue 不影响 else 的执行。"
+  },
+
+  {
+    "id": "q-fun-001",
+    "module": "py-func",
+    "stem": "下面代码的输出是？\n\n```python\ndef f(a, b=2):\n    return a * b\n\nprint(f(4), f(a=3))\n```",
+    "options": ["8 6", "6 8", "8 8", "报错"],
+    "answer": 0,
+    "explain": "f(4) 中 b 用默认值 2，得 8；f(a=3) 中 b 仍用默认值 2，得 6。输出 8 6。"
+  },
+  {
+    "id": "q-fun-002",
+    "module": "py-func",
+    "stem": "下面代码的输出是？\n\n```python\ndef f(a, lst=[]):\n    lst.append(a)\n    return lst\n\nprint(f(1), f(2))\n```",
+    "options": ["[1] [2]", "[1] [1, 2]", "[1, 2] [1, 2]", "[1, 2] [3]"],
+    "answer": 2,
+    "explain": "默认参数只在定义函数时求值一次，两次调用共用同一个列表对象。两次调用都返回这个列表本身；print 在两次调用都完成后才输出，此时列表已经是 [1, 2]，两个参数指向同一对象，所以都打印 [1, 2]。这是可变默认参数陷阱。"
+  },
+  {
+    "id": "q-fun-003",
+    "module": "py-func",
+    "stem": "下面代码的输出是？\n\n```python\ndef fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(4))\n```",
+    "options": ["10", "16", "24", "120"],
+    "answer": 2,
+    "explain": "fact(4)=4*fact(3)=4*3*2*1*fact(0)=24。fact(0) 是递归出口返回 1。120 是 fact(5) 的结果。"
+  },
+  {
+    "id": "q-fun-004",
+    "module": "py-func",
+    "stem": "下面代码的输出是？\n\n```python\nx = 5\ndef f():\n    x = 10\n    return x\nprint(f(), x)\n```",
+    "options": ["10 10", "10 5", "5 5", "报错 UnboundLocalError"],
+    "answer": 1,
+    "explain": "函数内的 x = 10 创建了局部变量，不会修改外面的全局 x。f() 返回 10，全局 x 仍是 5，输出 10 5。若要修改全局变量需声明 global x。"
+  },
+
+  {
+    "id": "q-com-001",
+    "module": "py-composite",
+    "stem": "下面代码的输出是？\n\n```python\nlst = [2, 5, 1]\nlst.sort()\nprint(lst[-1], lst[0])\n```",
+    "options": ["1 2", "5 1", "5 2", "2 5"],
+    "answer": 1,
+    "explain": "sort() 原地升序排序，lst 变成 [1, 2, 5]。lst[-1] 是最后一个元素 5，lst[0] 是 1，输出 5 1。"
+  },
+  {
+    "id": "q-com-002",
+    "module": "py-composite",
+    "stem": "下面代码的输出是？\n\n```python\nd = {\"a\": 1}\nd[\"b\"] = 2\nprint(d.get(\"c\", 0), len(d))\n```",
+    "options": ["报错 KeyError", "0 2", "None 3", "0 3"],
+    "answer": 1,
+    "explain": "get(\"c\", 0) 在键不存在时返回默认值 0，不会报错。字典里只有 a 和 b 两个键，len(d) 是 2。"
+  },
+  {
+    "id": "q-com-003",
+    "module": "py-composite",
+    "stem": "下面代码的输出是？\n\n```python\nprint([x for x in range(6) if x % 2])\n```",
+    "options": ["[0, 2, 4]", "[1, 3, 5]", "[0, 1, 2, 3, 4, 5]", "[1, 3]"],
+    "answer": 1,
+    "explain": "range(6) 为 0~5，条件 x % 2 只有奇数时为 1（真值），所以保留 1、3、5，得到 [1, 3, 5]。"
+  },
+  {
+    "id": "q-com-004",
+    "module": "py-composite",
+    "stem": "关于集合 set，下列说法正确的是？",
+    "options": ["集合中的元素按插入顺序排列", "空集合可以写成 {}", "集合中的元素不能重复", "集合可以用下标访问元素"],
+    "answer": 2,
+    "explain": "集合元素唯一且无序，所以不能重复、也不能按下标访问。空集合必须写 set()，因为 {} 是空字典。"
+  },
+
+  {
+    "id": "q-file-001",
+    "module": "py-file",
+    "stem": "用 `\"w\"` 模式打开一个已经存在且有内容的文件，会发生什么？",
+    "options": ["在原内容后追加", "报错文件已存在", "清空原内容后写入", "以只读方式打开"],
+    "answer": 2,
+    "explain": "\"w\" 是只写模式，打开时会清空（截断）已有内容，文件不存在则新建。要追加应使用 \"a\" 模式。"
+  },
+  {
+    "id": "q-file-002",
+    "module": "py-file",
+    "stem": "读取文件时，哪个方法返回的是「由所有行组成的列表」？",
+    "options": ["read()", "readline()", "readlines()", "write()"],
+    "answer": 2,
+    "explain": "read() 返回整个文件内容的一个字符串；readline() 读一行；readlines() 返回所有行的列表（每行保留行尾换行符）。write() 是写操作。"
+  },
+  {
+    "id": "q-file-003",
+    "module": "py-file",
+    "stem": "下面代码输出什么？\n\n```python\nwith open(\"t.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"a\\nb\")\nwith open(\"t.txt\", encoding=\"utf-8\") as f:\n    print(len(f.readlines()))\n```",
+    "options": ["1", "2", "3", "5"],
+    "answer": 1,
+    "explain": "写入的内容是两行：a 和 b（中间一个换行符，末尾没有换行）。readlines() 返回两行组成的列表，长度 2。"
+  },
+  {
+    "id": "q-file-004",
+    "module": "py-file",
+    "stem": "`json.dumps(obj, ensure_ascii=False)` 中 `ensure_ascii=False` 的作用是？",
+    "options": ["让输出按字母顺序排序", "保留中文等非 ASCII 字符，不转成 \\uXXXX", "把 JSON 压缩成一行", "忽略无法序列化的对象"],
+    "answer": 1,
+    "explain": "默认 ensure_ascii=True 会把中文转成 \\u 转义；设为 False 后中文原样输出。排序是 sort_keys，缩进是 indent。"
+  },
+
+  {
+    "id": "q-des-001",
+    "module": "py-design",
+    "stem": "执行下面代码，输出是？\n\n```python\nfrom math import sqrt\nprint(sqrt(9))\n```",
+    "options": ["3", "3.0", "9.0", "报错 NameError"],
+    "answer": 1,
+    "explain": "math.sqrt 返回 float，所以是 3.0 而不是整数 3。from ... import 把 sqrt 直接放进当前命名空间。"
+  },
+  {
+    "id": "q-des-002",
+    "module": "py-design",
+    "stem": "`random.randint(1, 6)` 的可能取值是？",
+    "options": ["1~5 的整数", "1~6 的整数（两端都包含）", "0~6 的整数", "大于 1 小于 6 的任意实数"],
+    "answer": 1,
+    "explain": "randint(a, b) 返回 a 到 b 之间的整数，包含两端，所以能取到 1 和 6。若需要 [0,1) 的浮点数用 random.random()。"
+  },
+  {
+    "id": "q-des-003",
+    "module": "py-design",
+    "stem": "下面哪种写法能导入标准库 time 中的 sleep 函数并起别名为 wait？",
+    "options": ["import time.sleep as wait", "from time import sleep as wait", "import time as sleep", "from time.sleep import wait"],
+    "answer": 1,
+    "explain": "正确语法是 from 模块 import 名字 as 别名。import time.sleep 不合法，import 后面只能接模块。"
+  },
+  {
+    "id": "q-des-004",
+    "module": "py-design",
+    "stem": "安装第三方库的常用工具和命令是？",
+    "options": ["npm install 包名", "pip install 包名", "apt-get install 包名", "python install 包名"],
+    "answer": 1,
+    "explain": "Python 的包管理工具是 pip，标准命令 pip install 包名，查看已装用 pip list。npm 属于 Node.js。"
+  },
+
+  {
+    "id": "q-eco-001",
+    "module": "py-eco",
+    "stem": "第三方库 jieba 的主要用途是？",
+    "options": ["图像处理", "中文分词", "网页爬取", "软件打包"],
+    "answer": 1,
+    "explain": "jieba 是中文分词库，jieba.cut() 能把句子切成词语。图像处理常用 pillow，爬虫常用 requests/scrapy，打包用 pyinstaller。"
+  },
+  {
+    "id": "q-eco-002",
+    "module": "py-eco",
+    "stem": "使用 PyInstaller 打包 Python 程序时，`-F` 参数的含义是？",
+    "options": ["打包成单个可执行文件", "不显示控制台窗口", "指定图标文件", "强制覆盖已有输出"],
+    "answer": 0,
+    "explain": "-F 表示 onefile，把所有内容打包成单个可执行文件；-w 才是不显示控制台（windowed）。"
+  },
+  {
+    "id": "q-eco-003",
+    "module": "py-eco",
+    "stem": "下列库中，专门用于绘制数据图表（可视化）的是？",
+    "options": ["numpy", "matplotlib", "requests", "pandas"],
+    "answer": 1,
+    "explain": "matplotlib 是基础绘图库。numpy 用于数值计算，pandas 用于表格数据分析，requests 用于 HTTP 请求。"
+  },
+  {
+    "id": "q-eco-004",
+    "module": "py-eco",
+    "stem": "关于第三方库，下列说法正确的是？",
+    "options": ["第三方库随 Python 安装包一起提供，不需要安装", "标准库需要 pip 安装，第三方库不需要", "第三方库需要用 pip 等工具从 PyPI 等来源安装", "只有 C 语言写的库才能用 pip 安装"],
+    "answer": 2,
+    "explain": "标准库随 Python 附带；第三方库默认不安装，需要用 pip 从 PyPI（或镜像源）获取。"
+  },
+
+  {
+    "id": "q-sys-001",
+    "module": "pub-system",
+    "stem": "提出「存储程序」思想、奠定现代计算机体系结构的科学家是？",
+    "options": ["图灵", "冯·诺依曼", "莫尔斯", "巴贝奇"],
+    "answer": 1,
+    "explain": "冯·诺依曼提出程序和数据都以二进制形式存放在存储器中，由计算机自动执行，即「存储程序」原理。图灵提出的是图灵机模型。"
+  },
+  {
+    "id": "q-sys-002",
+    "module": "pub-system",
+    "stem": "1 GB 等于多少 MB？",
+    "options": ["1000", "1024", "1024 × 1024", "2048"],
+    "answer": 1,
+    "explain": "按二进制换算，1 GB = 1024 MB，1 MB = 1024 KB，1 KB = 1024 B。1024×1024 是 1 GB 等于多少 KB。"
+  },
+  {
+    "id": "q-sys-003",
+    "module": "pub-system",
+    "stem": "已知字符 'A' 的 ASCII 码是 65，则字符 'a' 的 ASCII 码是？",
+    "options": ["97", "66", "85", "65"],
+    "answer": 0,
+    "explain": "大写字母和小写字母的 ASCII 码相差 32，65 + 32 = 97。可以用 chr(97) 验证得到 'a'。"
+  },
+  {
+    "id": "q-sys-004",
+    "module": "pub-system",
+    "stem": "计算机中，运算器和控制器合称为？",
+    "options": ["存储器", "主机", "中央处理器（CPU）", "外设"],
+    "answer": 2,
+    "explain": "CPU（中央处理器）由运算器和控制器组成。存储器、输入输出设备属于其他部件；主机通常指 CPU 加内存。"
+  },
+
+  {
+    "id": "q-ds-001",
+    "module": "pub-ds",
+    "stem": "栈的特点是？",
+    "options": ["先进先出", "后进先出", "可以按下标随机访问", "两端都可以插入删除"],
+    "answer": 1,
+    "explain": "栈只能在栈顶插入和删除，最后进的最先出（LIFO）。队列才是先进先出；两端都能操作的是双端队列。"
+  },
+  {
+    "id": "q-ds-002",
+    "module": "pub-ds",
+    "stem": "对长度为 n 的有序表进行二分查找，时间复杂度是？",
+    "options": ["O(n)", "O(log₂n)", "O(nlog₂n)", "O(n²)"],
+    "answer": 1,
+    "explain": "二分查找每次把查找区间缩小一半，最多比较 log₂n 次，时间复杂度 O(log₂n)。注意前提是表必须有序。"
+  },
+  {
+    "id": "q-ds-003",
+    "module": "pub-ds",
+    "stem": "在一棵二叉树中，叶子节点数为 n₀，度为 2 的节点数为 n₂，则它们的关系是？",
+    "options": ["n₀ = n₂", "n₀ = n₂ + 1", "n₀ = n₂ − 1", "n₀ = 2n₂"],
+    "answer": 1,
+    "explain": "二叉树的重要性质：叶子节点数总比度为 2 的节点数多 1，即 n₀ = n₂ + 1。可以由总节点数和总分支数的关系推出。"
+  },
+  {
+    "id": "q-ds-004",
+    "module": "pub-ds",
+    "stem": "深度为 5 的满二叉树共有多少个节点？",
+    "options": ["16", "31", "32", "63"],
+    "answer": 1,
+    "explain": "深度为 k 的满二叉树节点数为 2^k − 1。k=5 时 2^5 − 1 = 31。32 是第 5 层的节点数（2^(k-1)）。"
+  },
+
+  {
+    "id": "q-se-001",
+    "module": "pub-se",
+    "stem": "结构化程序设计包含的三种基本控制结构是？",
+    "options": ["顺序、选择、循环", "输入、处理、输出", "模块、函数、过程", "数据、算法、程序"],
+    "answer": 0,
+    "explain": "结构化程序设计的三种基本结构是顺序、选择（分支）、循环，任何程序都可以由这三种结构组合而成。"
+  },
+  {
+    "id": "q-se-002",
+    "module": "pub-se",
+    "stem": "不关心程序内部逻辑结构、只根据输入和输出进行测试的方法是？",
+    "options": ["白盒测试", "黑盒测试", "静态测试", "回归测试"],
+    "answer": 1,
+    "explain": "黑盒测试把程序看成黑盒，只按功能需求设计输入、检查输出；白盒测试则依据内部逻辑和路径设计用例。"
+  },
+  {
+    "id": "q-se-003",
+    "module": "pub-se",
+    "stem": "数据流图（DFD）中不包含下列哪种元素？",
+    "options": ["加工（处理）", "数据流", "数据存储", "控制流"],
+    "answer": 3,
+    "explain": "数据流图描述数据流动与加工，基本元素是加工、数据流、数据存储、外部实体，**没有控制流**（不表示判断、循环），这是它与程序流程图的关键区别。"
+  },
+  {
+    "id": "q-se-004",
+    "module": "pub-se",
+    "stem": "在 E-R 图中，用菱形表示的是？",
+    "options": ["实体", "属性", "联系", "主键"],
+    "answer": 2,
+    "explain": "E-R 图约定：矩形表示实体，椭圆表示属性，菱形表示实体之间的联系。"
+  },
+
+  {
+    "id": "q-db-001",
+    "module": "pub-db",
+    "stem": "数据库三级模式中，实现「逻辑独立性」的是哪层映射？",
+    "options": ["外模式/模式映射", "模式/内模式映射", "外模式/内模式映射", "以上都不对"],
+    "answer": 0,
+    "explain": "外模式/模式映射保证模式（全局逻辑结构）改变时外模式（用户视图）可以不变，即逻辑独立性；模式/内模式映射实现物理独立性。"
+  },
+  {
+    "id": "q-db-002",
+    "module": "pub-db",
+    "stem": "关系运算中，「从表中取出满足条件的行」对应的运算是？",
+    "options": ["投影", "选择", "连接", "并"],
+    "answer": 1,
+    "explain": "选择（selection）按条件挑选行；投影（projection）挑选列；连接把两张表按公共属性合并。SQL 的 WHERE 子句对应选择。"
+  },
+  {
+    "id": "q-db-003",
+    "module": "pub-db",
+    "stem": "关系数据库中，能唯一标识表中每一行、且不允许为空和重复的属性（组）称为？",
+    "options": ["外键", "索引", "主键", "视图"],
+    "answer": 2,
+    "explain": "主键（主码）唯一标识每一行，受实体完整性约束：非空且唯一。外键用于引用另一张表的主键，可为空。"
+  },
+  {
+    "id": "q-db-004",
+    "module": "pub-db",
+    "stem": "下列 SQL 语句中，属于数据定义（DDL）的是？",
+    "options": ["SELECT", "INSERT", "CREATE TABLE", "UPDATE"],
+    "answer": 2,
+    "explain": "CREATE TABLE、DROP TABLE 等属于数据定义语言 DDL；SELECT/INSERT/UPDATE/DELETE 属于数据操纵语言 DML。"
+  }
+]

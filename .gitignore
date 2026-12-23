@@ -1,0 +1,8 @@
+node_modules/
+_prompt_*.txt
+_claude_*.log
+STATUS.md
+__pycache__/
+*.pyc
+tests/__pycache__/
+.pytest_cache/

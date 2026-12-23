@@ -1,0 +1,286 @@
+{
+  "modules": [
+    {
+      "id": "py-basic",
+      "name": "Python 语言基础语法元素",
+      "group": "python",
+      "cards": [
+        {
+          "id": "py-basic-1",
+          "title": "缩进就是语法的一部分",
+          "body": "Python 用缩进来表示代码块，而不是像 C 那样用大括号。同一个代码块里的语句缩进必须一致，通常用 **4 个空格**。多一层缩进就表示「进入这个块」，少一层就表示「离开这个块」。\n\n缩进错了会直接报 `IndentationError`，这是初学者最常遇到的错误之一。注意不要混用 Tab 和空格，同一份代码里只用一种缩进方式。\n\n### 注释\n在行首写 `#`，它后面的内容会被 Python 忽略；`#` 也可以写在一行代码的末尾做说明。多行注释一般用三引号字符串，但它本质上是字符串，不是真正的注释语法。",
+          "code": "# 缩进决定代码属于哪个块\nfor i in range(3):\n    print(\"循环内\", i)   # 有 4 个空格,属于循环\nprint(\"循环外\", i)       # 没缩进,循环结束后才执行"
+        },
+        {
+          "id": "py-basic-2",
+          "title": "变量、类型与动态类型",
+          "body": "Python 变量不需要先声明类型，给一个名字赋值，这个名字就「指向」了那个对象。同一个名字可以先后指向不同类型的对象，这叫**动态类型**。\n\n常见类型：`int`（整数）、`float`（小数）、`str`（字符串）、`bool`（`True` / `False`）。用 `type(x)` 可以看对象的类型，用 `id(x)` 看对象身份。\n\n变量名区分大小写，不能以数字开头，建议用小写加下划线。Python 里一切都是对象，赋值只是给对象绑一个名字，不会复制对象本身。",
+          "code": "x = 10\nprint(type(x).__name__)   # int\nx = \"hello\"               # 换个类型也没问题\nprint(type(x).__name__)   # str\n\nn = 3\nm = n\nn = 5\nprint(n, m)  # 5 3:整数不可变,重新绑定不影响 m"
+        },
+        {
+          "id": "py-basic-3",
+          "title": "输入输出与类型转换",
+          "body": "`print()` 输出，多个参数之间默认用空格分隔，可用 `sep=` 改分隔符、`end=` 改结尾（默认换行）。`input()` 读一行输入，**返回的永远是字符串**，要参与数学运算必须转换。\n\n常用转换函数：`int()`、`float()`、`str()`、`bool()`。`eval()` 能把字符串当成 Python 表达式求值，所以 `eval(input())` 很常见，但 `eval` 有安全风险，考试题里出现时按「按表达式求值」理解即可。\n\n`int(\"3.5\")` 会报错，因为字符串里的点是小数点；正确做法是先 `float(\"3.5\")` 再 `int()`，这时是**截断**而不是四舍五入。",
+          "code": "s = input()          # 输入: 12.5\nf = float(s)         # 12.5\nn = int(f)           # 12,直接截断小数部分\nprint(n + 2)         # 14"
+        },
+        {
+          "id": "py-basic-4",
+          "title": "运算符与优先级",
+          "body": "算术运算符：`+ - * / // % **`。`/` 结果一定是 `float`；`//` 是整除（向下取整到地板）；`%` 是取余；`**` 是幂。\n\n注意负数的整除：`-7 // 2` 等于 `-4`（向下取整），`-7 % 2` 等于 `1`（余数符号跟除数一致）。这一点和 C 语言不同，是常考点。\n\n比较运算符返回 `bool`；`and`、`or`、`not` 是逻辑运算符，`and` 和 `or` 会返回参与运算的对象本身（短路求值）。混合运算顺序与数学一致，括号最优先。",
+          "code": "print(7 / 2)     # 3.5\nprint(7 // 2)    # 3\nprint(-7 // 2)   # -4,向下取整\nprint(-7 % 2)    # 1\nprint(2 ** 10)   # 1024\nprint(1 < 2 < 3) # True,可以连写"
+        }
+      ]
+    },
+    {
+      "id": "py-datatype",
+      "name": "Python 基本数据类型",
+      "group": "python",
+      "cards": [
+        {
+          "id": "py-datatype-1",
+          "title": "数字类型：int / float / complex / bool",
+          "body": "Python 的整数没有范围限制，多大都能算。`float` 是双精度浮点，比较时不要用 `==`，因为 `0.1 + 0.2 != 0.3`；需要精确时用 `round()` 或 `Decimal`。\n\n`complex` 是复数，写成 `3+4j`，用 `.real` 和 `.imag` 取实部和虚部。`bool` 是整数的子类，`True` 等于 1、`False` 等于 0，所以 `True + 1` 的结果是 2。\n\n`divmod(a, b)` 一次返回商和余数；`abs()`、`pow()`、`round()` 是常用内置函数。格式化小数最常用 `format(值, '.2f')`。",
+          "code": "print(0.1 + 0.2)        # 0.30000000000000004\nprint(round(0.1 + 0.2, 2))  # 0.3\nprint(True + 1)         # 2\nprint(divmod(17, 5))    # (3, 2)\nprint(format(3.14159, '.2f'))  # 3.14"
+        },
+        {
+          "id": "py-datatype-2",
+          "title": "字符串切片与常用方法",
+          "body": "字符串可以用下标访问，也可以用切片 `s[start:stop:step]`：含头不含尾，步长可正可负。省略 start 从 0 开始，省略 stop 到结尾，`s[::-1]` 是反转字符串。\n\n字符串是**不可变**的，所有「修改」方法都返回新字符串，原字符串不变。常用方法：`upper()`、`lower()`、`strip()` 去首尾空白、`split()` 按分隔符切分、`join()` 拼接、`replace()` 替换、`find()` 找位置（找不到返回 -1）、`count()` 计数。\n\n`in` 运算符判断子串是否存在，返回 `True/False`。",
+          "code": "s = \"Hello, Python\"\nprint(s[0])       # H\nprint(s[-1])      # n\nprint(s[0:5])     # Hello\nprint(s[7:])      # Python\nprint(s[::-1])    # nohtyP ,olleH\nprint(s.upper())  # HELLO, PYTHON\nprint(s.split(\",\"))  # ['Hello', ' Python']"
+        },
+        {
+          "id": "py-datatype-3",
+          "title": "format 格式化与 f-string",
+          "body": "`\"{}\".format()` 用花括号占位，可以按顺序、按索引 `{1}`、按名字 `{name}` 填充。花括号里还能写格式说明：`{:.2f}` 保留两位小数，`{:,}` 千分位，`{:>8}` 右对齐宽度 8，`{:<8}` 左对齐，`{:^8}` 居中。\n\nPython 3.6 之后有 f-string：`f\"{x:.2f}\"`，在字符串前面加 `f`，变量直接写进花括号。它更短更好读，是现在的主流写法。\n\n注意格式说明的冒号两边：冒号前是「取值表达式」，冒号后是「格式」。整数用 `d`，小数用 `f`，百分数可以用 `%`。",
+          "code": "score = 87.5\nprint(\"{:.1f}\".format(score))   # 87.5\nprint(\"{0} + {1} = {2}\".format(2, 3, 5))  # 2 + 3 = 5\nprint(\"|{:>6}|{:^6}|{:<6}|\".format(\"a\", \"b\", \"c\"))\n# |     a|  b   |c     |\nname = \"小明\"\nprint(f\"{name}考了{score:.0f}分\")  # 小明考了88分"
+        }
+      ]
+    },
+    {
+      "id": "py-control",
+      "name": "程序控制结构",
+      "group": "python",
+      "cards": [
+        {
+          "id": "py-control-1",
+          "title": "if / elif / else 与真值判断",
+          "body": "条件后面要写冒号，块内缩进。`elif` 可以写多个，命中第一个就跳过其余分支。Python 没有 `switch`，多分支通常用 `if/elif` 或字典映射。\n\n条件表达式只要「真值」为真就成立：非零数字、非空字符串/列表/字典为真，`0`、`0.0`、`''`、`[]`、`{}`、`None` 为假。所以 `if lst:` 是判断「非空」的惯用写法。\n\n条件表达式（三元）写作 `A if cond else B`，可以嵌在赋值或 `print` 里。`x if x > 0 else -x` 就是求绝对值。",
+          "code": "score = 72\nif score >= 90:\n    grade = \"优\"\nelif score >= 60:\n    grade = \"及格\"\nelse:\n    grade = \"不及格\"\nprint(grade)          # 及格\n\nlst = [1, 2]\nprint(\"非空\" if lst else \"空\")   # 非空"
+        },
+        {
+          "id": "py-control-2",
+          "title": "for / while / break / continue",
+          "body": "`for` 用来遍历可迭代对象（字符串、列表、`range()` 等），不需要写计数器。`range(n)` 生成 `0..n-1`；`range(a, b)` 从 a 到 b-1；`range(a, b, step)` 带步长。\n\n`while` 在条件为真时反复执行，写循环变量时要记得在循环体内改变它，否则会死循环。\n\n`break` 立刻退出整个循环；`continue` 跳过本轮剩余语句，直接进入下一轮。`for` 和 `while` 都可以带 `else`：循环**正常结束**（不是被 break 打断）时执行 else，这个特性常被用来判断「有没有找到」。",
+          "code": "total = 0\nfor i in range(1, 6):\n    if i == 4:\n        continue\n    total += i\nprint(total)         # 1+2+3+5 = 11\n\nn = 0\nwhile n < 3:\n    n += 1\nelse:\n    print(\"正常结束\", n)   # 正常结束 3"
+        },
+        {
+          "id": "py-control-3",
+          "title": "异常处理 try / except / else / finally",
+          "body": "把可能出错的语句放进 `try`，出错时跳到对应的 `except`，程序不会崩溃。可以写多个 `except` 分别处理不同异常；`except Exception as e` 能拿到异常对象。\n\n`else` 在 try 块**没有发生异常**时执行；`finally` 无论是否异常都会执行，常用于关闭文件、释放资源。\n\n常用异常类型：`ValueError`（值不合法，如 `int('abc')`）、`ZeroDivisionError`（除以零）、`IndexError`（下标越界）、`KeyError`（字典没有这个键）、`TypeError`（类型不对）。",
+          "code": "try:\n    n = int(\"abc\")\nexcept ValueError as e:\n    print(\"转换失败:\", e)   # 转换失败: invalid literal for int()...\nelse:\n    print(\"没出错\", n)\nfinally:\n    print(\"收尾总会执行\")"
+        }
+      ]
+    },
+    {
+      "id": "py-func",
+      "name": "函数与代码复用",
+      "group": "python",
+      "cards": [
+        {
+          "id": "py-func-1",
+          "title": "def、返回值与参数默认值",
+          "body": "用 `def 名字(参数):` 定义函数，函数体缩进。没有 `return` 的函数返回 `None`；`return a, b` 实际返回一个元组。\n\n参数可以给默认值：`def f(a, b=2)`。有默认值的参数必须放在没有默认值的参数后面。调用时也可以写关键字参数 `f(a=1, b=3)`，这样顺序无关。\n\n**默认值只在定义函数时求值一次**，所以默认值不要用可变对象（如 `[]`），否则多次调用会共享同一个列表，这是经典陷阱。",
+          "code": "def area(w, h=1):\n    return w * h\n\nprint(area(3))        # 3,用到默认值\nprint(area(h=2, w=5)) # 10,关键字参数\nprint(area(3, 4))     # 12,位置参数"
+        },
+        {
+          "id": "py-func-2",
+          "title": "可变参数、lambda 与作用域",
+          "body": "`*args` 收集多余位置参数为元组，`**kwargs` 收集多余关键字参数为字典。调用时也可以反过来用 `*` 拆包。\n\n`lambda` 是一行匿名函数：`lambda x, y: x + y`，常用于 `sorted(key=...)`、`max(key=...)`、`map`、`filter`。它只能是一个表达式，不能写语句。\n\n作用域遵循 LEGB：局部 → 外层函数 → 全局 → 内置。函数内给变量赋值会创建新的局部变量；要改全局变量需要 `global` 声明。`nonlocal` 用于嵌套函数修改外层变量。**函数外部的变量在函数内可以读，但一旦函数内赋值就视为局部变量**，这时读它会报 `UnboundLocalError`。",
+          "code": "def show(*args, **kwargs):\n    print(args, kwargs)\n\nshow(1, 2, name=\"Tom\")\n# (1, 2) {'name': 'Tom'}\n\nnums = [3, 1, 2]\nprint(sorted(nums, key=lambda x: -x))   # [3, 2, 1]\nprint(list(map(lambda x: x * 2, nums))) # [6, 2, 4]"
+        },
+        {
+          "id": "py-func-3",
+          "title": "递归与常用内置函数",
+          "body": "递归就是函数调用自己，必须有一个「出口」：基本情况不再递归，否则会无限递归直到 `RecursionError`。阶乘、斐波那契、汉诺塔都是经典例子。\n\n常用内置函数：`len()` 长度、`max()`/`min()` 最值、`sum()` 求和、`sorted()` 排序（返回新列表）、`abs()` 绝对值、`round()` 四舍五入、`enumerate()` 同时给下标和值、`zip()` 把多个序列打包。\n\n`sorted()` 和列表的 `.sort()` 区别：前者返回新列表、原列表不变；后者原地修改、返回 `None`。",
+          "code": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(5))    # 120\nfor i, ch in enumerate(\"abc\"):\n    print(i, ch)\n# 0 a / 1 b / 2 c"
+        }
+      ]
+    },
+    {
+      "id": "py-composite",
+      "name": "组合数据类型",
+      "group": "python",
+      "cards": [
+        {
+          "id": "py-composite-1",
+          "title": "列表 list 与元组 tuple",
+          "body": "列表用 `[]`，可变、有序、元素类型可以不同。常用操作：`append()` 尾部追加、`insert()` 指定位置插入、`pop()` 弹出（默认尾部）、`remove()` 按值删除、`sort()` 原地排序、`reverse()` 反转。\n\n切片同样适用，`lst[1:3] = [...]` 可以批量替换。`len()`、`in`、`+`（拼接）、`*`（重复）都可用。\n\n元组用 `()`，**不可变**，所以不能赋值修改元素；但元组可以作字典的键，列表不行。单元素元组必须写逗号：`(5,)`，`(5)` 只是整数 5。",
+          "code": "lst = [3, 1, 2]\nlst.append(4)      # [3, 1, 2, 4]\nlst.sort()         # [1, 2, 3, 4]\nprint(lst.pop())   # 4\nprint(lst[0:2])    # [1, 2]\n\nt = (1, 2, 3)\nprint(t[0], len(t))   # 1 3\nprint(type((5)))      # <class 'int'>\nprint(type((5,)))     # <class 'tuple'>"
+        },
+        {
+          "id": "py-composite-2",
+          "title": "字典 dict：键值对的查找与遍历",
+          "body": "字典用 `{键: 值}`，键必须**可哈希**（不可变类型），值随意。通过 `d[key]` 取值，键不存在会报 `KeyError`；用 `d.get(key, 默认值)` 更安全。\n\n增改：`d[k] = v`。删除：`del d[k]`、`d.pop(k)`、`d.popitem()`。判断：`k in d` 判断键是否存在。\n\n遍历：`d.keys()`、`d.values()`、`d.items()`，`items()` 给的是 `(键, 值)` 元组。3.7 之后字典保持插入顺序。字典推导式：`{k: v for k, v in ...}`。",
+          "code": "d = {\"a\": 1, \"b\": 2}\nd[\"c\"] = 3\nprint(d.get(\"z\", 0))     # 0,不报错\nprint(list(d.keys()))    # ['a', 'b', 'c']\nfor k, v in d.items():\n    print(k, v)\n# a 1 / b 2 / c 3"
+        },
+        {
+          "id": "py-composite-3",
+          "title": "集合 set 与推导式",
+          "body": "集合用 `{1, 2, 3}` 或 `set()` 创建，**元素唯一、无序**。空集合只能用 `set()`，因为 `{}` 是空字典。\n\n常用运算：`|` 并集、`&` 交集、`-` 差集、`^` 对称差；方法 `add()`、`remove()`（不存在报错）、`discard()`（不存在不报错）。集合成员判断是 O(1)，比列表快，常用来去重。\n\n推导式是 Python 的特色：`[x*x for x in range(5)]`、`[x for x in lst if x > 0]`、`{k: v for ...}`、`{x for ...}`。嵌套推导式可以把二维压平。",
+          "code": "s = {1, 2, 2, 3}\nprint(s)          # {1, 2, 3}\nprint(2 in s)     # True\nprint({1, 2} & {2, 3})   # {2}\n\nprint([x * x for x in range(5)])        # [0, 1, 4, 9, 16]\nprint([x for x in range(10) if x % 2 == 0])  # [0, 2, 4, 6, 8]\nprint({x: x * 2 for x in range(3)})     # {0: 0, 1: 2, 2: 4}"
+        }
+      ]
+    },
+    {
+      "id": "py-file",
+      "name": "文件与数据格式化",
+      "group": "python",
+      "cards": [
+        {
+          "id": "py-file-1",
+          "title": "open 的打开模式与读写",
+          "body": "`open(路径, 模式, encoding=...)` 打开文件。模式：`'r'` 只读（默认，文件必须存在）、`'w'` 只写（清空重建）、`'a'` 追加、`'b'` 二进制。文本模式建议总写 `encoding='utf-8'`，否则 Windows 中文可能乱码。\n\n读取：`f.read()` 一次读全部返回字符串；`f.readline()` 读一行（含换行符）；`f.readlines()` 返回所有行的列表。写入：`f.write(s)` 不自动加换行，写完记得 `f.close()`。\n\n最推荐 `with open(...) as f:`，代码块结束自动关闭文件，异常也能关。",
+          "code": "with open(\"demo.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"第一行\\n第二行\\n\")\n\nwith open(\"demo.txt\", encoding=\"utf-8\") as f:\n    print(f.read().splitlines())\n# ['第一行', '第二行']"
+        },
+        {
+          "id": "py-file-2",
+          "title": "CSV 与 JSON 数据格式化",
+          "body": "CSV 是最通用的表格文本格式，逗号分隔。读写用标准库 `csv`：`csv.reader(f)` 逐行得到列表，`csv.writer(f).writerows(rows)` 写多行。也可以用 `\"\".join()` 手工拼，但要注意字段里含逗号时的引号问题。\n\nJSON 适合结构化嵌套数据，标准库 `json`：`json.dump(obj, f)` 写文件，`json.load(f)` 读文件，`json.dumps()` / `json.loads()` 处理字符串。\n\n`json.dumps` 常用参数：`ensure_ascii=False` 保留中文，`indent=2` 缩进美化，`sort_keys=True` 按键排序。",
+          "code": "import json\n\ndata = {\"name\": \"小明\", \"scores\": [85, 92]}\ns = json.dumps(data, ensure_ascii=False)\nprint(s)\n# {\"name\": \"小明\", \"scores\": [85, 92]}\nback = json.loads(s)\nprint(back[\"scores\"][1])   # 92"
+        }
+      ]
+    },
+    {
+      "id": "py-design",
+      "name": "程序设计方法：模块与标准库",
+      "group": "python",
+      "cards": [
+        {
+          "id": "py-design-1",
+          "title": "模块导入与 pip",
+          "body": "模块就是 `.py` 文件。导入三法：`import math`（用 `math.sqrt()`）、`from math import sqrt`（直接 `sqrt()`）、`from math import sqrt as s`（起别名）。\n\n`import` 会把模块当成对象，`from ... import` 把名字放进当前命名空间，可能和已有名字冲突。标准库随 Python 一起安装，不用 pip。\n\n第三方库用 `pip install 包名` 安装，用 `pip list` 查看已装、`pip uninstall` 卸载。国内常配镜像源加速。`python -m pip` 写法能确保调用的是当前解释器的 pip。",
+          "code": "import math\nfrom random import randint\n\nprint(math.sqrt(16))      # 4.0\nprint(math.pi)            # 3.141592653589793\nprint(randint(1, 6))      # 1~6 之间的整数（每次不同）"
+        },
+        {
+          "id": "py-design-2",
+          "title": "random 与 time 标准库",
+          "body": "`random` 模块：`random()` 返回 [0,1) 小数；`randint(a, b)` 含两端的整数；`choice(seq)` 随机取一个元素；`shuffle(lst)` 原地打乱；`sample(pop, k)` 取 k 个不重复元素。\n\n`time` 模块：`time.time()` 返回时间戳（秒级浮点）；`time.sleep(n)` 暂停 n 秒；`time.strftime('%Y-%m-%d', time.localtime())` 格式化本地时间；`time.perf_counter()` 高精度计时。\n\n`turtle` 是画图库，用海龟移动绘制图形，考试只考概念与简单命令（`forward`、`right`、`circle` 等），不能作为程序判分题。",
+          "code": "import random\nimport time\n\nrandom.seed(42)          # 固定种子，结果可复现\nprint(random.randint(1, 10))\nprint(random.choice([\"A\", \"B\", \"C\"]))\nprint(time.strftime(\"%Y-%m-%d\", time.localtime()))"
+        }
+      ]
+    },
+    {
+      "id": "py-eco",
+      "name": "计算生态：第三方库常识",
+      "group": "python",
+      "cards": [
+        {
+          "id": "py-eco-1",
+          "title": "常见第三方库与用途",
+          "body": "考试喜欢考「库名 ↔ 用途」的对应。要记住几个高频的：\n\n- 数据处理：`numpy`（数值数组）、`pandas`（表格分析）、`scipy`（科学计算）\n- 可视化：`matplotlib`（绘图）、`seaborn`\n- 网络爬虫：`requests`（HTTP 请求）、`scrapy`（爬虫框架）、`beautifulsoup4`（HTML 解析）\n- 机器学习：`scikit-learn`、`tensorflow`、`pytorch`\n- 中文分词：`jieba`\n- 打包：`pyinstaller`\n- 游戏：`pygame`\n- 图像：`PIL` / `pillow`",
+          "code": "# 这些库不随 Python 自带，需要 pip 安装\n# pip install numpy pandas matplotlib jieba pyinstaller\n\n# 中文分词示例（需先安装 jieba）\n# import jieba\n# print(list(jieba.cut(\"我爱学习Python\")))"
+        },
+        {
+          "id": "py-eco-2",
+          "title": "第三方库的获取与打包",
+          "body": "第三方库主要来自 Python 官方包索引 PyPI（`pypi.org`），用 `pip` 下载安装。离线环境可以先把 `.whl` 文件下载下来，再用 `pip install xxx.whl`。\n\n`pyinstaller` 把 Python 程序打包成独立可执行文件（Windows 上是 `.exe`），常用命令 `pyinstaller -F 程序.py`，`-F` 表示打包成单个文件；`-w` 是不显示控制台窗口（GUI 程序用）。\n\n注意打包要注意：程序里用到的数据文件不会被自动收进去；打包后的程序在没有 Python 的电脑上也能运行（因为解释器和依赖都被打进去了）。",
+          "code": "# 常用的 pip 与 pyinstaller 命令（命令行里执行，不是 Python 代码）\n#\n# pip install requests\n# pip list\n# pip uninstall requests\n# pyinstaller -F main.py\n# pyinstaller -F -w main.py"
+        }
+      ]
+    },
+    {
+      "id": "pub-system",
+      "name": "计算机系统基础（公共基础）",
+      "group": "public",
+      "cards": [
+        {
+          "id": "pub-system-1",
+          "title": "冯·诺依曼体系与存储层次",
+          "body": "计算机由**运算器、控制器、存储器、输入设备、输出设备**五大部件组成。冯·诺依曼体系的核心思想是「**存储程序**」：程序和数据都存放在存储器里，由 CPU 自动按指令逐条执行。\n\nCPU 由运算器和控制器组成，负责取指令、译码、执行。存储层次从快到慢、从小到大：寄存器 → 高速缓存（Cache）→ 内存（主存）→ 外存（硬盘）。\n\n常用单位换算：1 Byte = 8 bit；1 KB = 1024 B；1 MB = 1024 KB；1 GB = 1024 MB。bit 是信息的最小单位，Byte 是存储的基本单位。",
+          "code": "# 单位换算小练习\nkb = 1024\nm = kb * 1024\nprint(\"1 MB =\", m, \"字节\")     # 1 MB = 1048576 字节\nprint(\"1 MB =\", m / kb, \"KB\")  # 1 MB = 1024.0 KB"
+        },
+        {
+          "id": "pub-system-2",
+          "title": "数制转换与编码",
+          "body": "计算机内部用二进制。二进制、八进制、十六进制与十进制的互转是必考点。Python 里 `bin()`、`oct()`、`hex()` 能直接转，`int('1010', 2)` 能从二进制字符串回到十进制。\n\nASCII 码：大写字母 A 是 65，小写 a 是 97，差 32；数字字符 0 是 48。所以 `chr(65)` 是 `'A'`，`ord('a')` 是 97。\n\n汉字编码：GB2312 是国标，UTF-8 是国际通用编码，一个汉字在 UTF-8 中通常占 3 个字节。字符的存储涉及字长、字节、位的关系要分清。",
+          "code": "print(bin(10))      # 0b1010\nprint(hex(255))     # 0xff\nprint(int('1010', 2))  # 10\nprint(ord('A'))     # 65\nprint(chr(65))      # A\nprint(len('汉字'.encode('utf-8')))  # 6,每个汉字 3 字节"
+        }
+      ]
+    },
+    {
+      "id": "pub-ds",
+      "name": "基本数据结构与算法（公共基础）",
+      "group": "public",
+      "cards": [
+        {
+          "id": "pub-ds-1",
+          "title": "线性表、栈与队列",
+          "body": "**线性表**是最基本的数据结构，分顺序存储（数组，按下标随机访问，插入删除要移动元素）和链式存储（链表，插入删除快，查找要逐个走）。\n\n**栈**：只允许在同一端（栈顶）插入和删除，**后进先出**（LIFO）。函数调用、表达式求值、括号匹配都用栈。\n\n**队列**：一端进（队尾）、另一端出（队头），**先进先出**（FIFO）。打印队列、广度优先搜索用队列。注意栈和队列的共同点：都只能顺序访问，都是操作受限的线性表。",
+          "code": "# 用列表模拟栈（后进先出）\nstack = []\nstack.append(1)\nstack.append(2)\nstack.append(3)\nprint(stack.pop())   # 3,最后进的先出\nprint(stack)         # [1, 2]"
+        },
+        {
+          "id": "pub-ds-2",
+          "title": "算法复杂度与查找排序",
+          "body": "**时间复杂度**衡量算法运行时间随规模 n 增长的趋势，用 O() 表示。常数阶 O(1) 最快，其次 O(log₂n)、O(n)、O(nlog₂n)、O(n²)。常见结论：顺序查找 O(n)，二分查找 O(log₂n)（要求有序），冒泡/插入/选择排序 O(n²)，快速排序平均 O(nlog₂n)。\n\n**空间复杂度**衡量额外占用的存储，与时间复杂度的记法相同。\n\n二分查找每次把区间折半，最多比较 log₂n 次。快速排序最坏是 O(n²)（比如已经有序时），平均是 O(nlog₂n)，且它是**不稳定**排序。",
+          "code": "def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(binary_search([1, 3, 5, 7, 9], 7))   # 3"
+        },
+        {
+          "id": "pub-ds-3",
+          "title": "树的遍历与二叉树性质",
+          "body": "树是非线性结构，每个节点只有一个前件（根除外）和多个后件。**二叉树**每个节点最多两个子树。\n\n三个重要性质：第 i 层最多有 2^(i-1) 个节点；深度为 k 的二叉树最多有 2^k − 1 个节点；叶子节点数 n₀ 和度为 2 的节点数 n₂ 满足 **n₀ = n₂ + 1**。\n\n遍历：\n- 前序：根 → 左 → 右\n- 中序：左 → 根 → 右\n- 后序：左 → 右 → 根\n\n二叉排序树的中序遍历结果是有序序列，这个结论常考。",
+          "code": "\"\"\"\n前序: A B D E C F\n中序: D B E A C F\n后序: D E B F C A\n\n叶子数 = 度为2的节点数 + 1\n本例: 叶子 D,E,F 共3个, 度为2的节点 A,B 共2个\n3 = 2 + 1 成立\n\"\"\""
+        }
+      ]
+    },
+    {
+      "id": "pub-se",
+      "name": "程序设计基础与软件工程（公共基础）",
+      "group": "public",
+      "cards": [
+        {
+          "id": "pub-se-1",
+          "title": "程序设计方法与结构化设计",
+          "body": "程序设计方法主要有**结构化程序设计**和**面向对象程序设计**。\n\n结构化程序设计三种基本结构：**顺序、选择、循环**。原则是「自顶向下、逐步求精、模块化」，强调用单入口单出口的控制结构，避免 GOTO。\n\n结构化设计方法分为：面向数据流的结构化设计（SD 方法），把系统按「输入-处理-输出」分解。软件设计阶段又分为**概要设计**（总体结构、模块划分）和**详细设计**（模块内部流程算法）。",
+          "code": "# 三种基本控制结构都在这里\nx = 5                 # 顺序\nif x > 0:             # 选择\n    print(\"正数\")\nfor i in range(x):    # 循环\n    print(i, end=\" \")"
+        },
+        {
+          "id": "pub-se-2",
+          "title": "软件生命周期与测试",
+          "body": "软件生命周期包括：问题定义、可行性研究、需求分析、概要设计、详细设计、编码、测试、运行维护。\n\n**软件测试**分两种：白盒测试（穷举路径，测内部逻辑）和黑盒测试（不管内部，按功能测）。测试步骤：单元测试 → 集成测试 → 确认测试 → 系统测试。\n\n**单元测试**测最小功能单位（函数/模块），**集成测试**测模块组合。测试只能说明程序有错，不能证明程序无错，这是重要结论。\n\n软件工程的目标是「提高质量、降低成本、缩短周期」，开发与维护是软件生命周期中最长阶段的是**维护**。",
+          "code": "# 简单的单元测试思想:只测一个函数的行为\ndef add(a, b):\n    return a + b\n\nassert add(1, 2) == 3      # 通过\nassert add(0, 0) == 0      # 通过\nprint(\"全部断言通过\")"
+        },
+        {
+          "id": "pub-se-3",
+          "title": "流程图与数据流图",
+          "body": "**程序流程图**（流程图）描述程序的执行步骤，用图形表示顺序、分支、循环，便于直观理解，但不适合描述大型系统的数据流向。\n\n**数据流图**（DFD）描述系统内部数据的流动与加工，只有「加工（处理）、数据流、数据存储、外部实体」四种基本元素，**没有控制流**，这是它和流程图的关键区别。分层数据流图从顶层图逐层细化。\n\n**E-R 图**描述实体和联系：矩形是实体，椭圆是属性，菱形是联系，用于数据库概念设计阶段。",
+          "code": "\"\"\"\n数据流图四种基本元素:\n  加工(处理)  -> 圆角矩形/圆\n  数据流      -> 箭头\n  数据存储    -> 平行线/开口矩形\n  外部实体    -> 矩形\n\n注意: DFD 没有控制流,不表示判断和循环。\n\"\"\""
+        }
+      ]
+    },
+    {
+      "id": "pub-db",
+      "name": "数据库设计基础（公共基础）",
+      "group": "public",
+      "cards": [
+        {
+          "id": "pub-db-1",
+          "title": "数据库三级模式与数据模型",
+          "body": "数据库系统的三级模式结构：**外模式**（用户视图）、**模式**（概念模式，全局逻辑结构）、**内模式**（物理存储结构）。\n\n两层映射：外模式/模式映射 → 实现**逻辑独立性**（模式变了，用户视图可以不变）；模式/内模式映射 → 实现**物理独立性**（存储结构变了，逻辑结构可以不变）。\n\n数据模型的三个要素：数据结构、数据操作、完整性约束。常见模型：层次模型、网状模型、关系模型。关系模型用二维表表示数据，是目前最常用的。\n\n**E-R 模型**是概念模型，用于设计阶段；关系模型是逻辑模型。",
+          "code": "# 关系模型简要理解: 每一行是一条记录,每一列是一个属性\nrecords = [\n    {\"学号\": \"001\", \"姓名\": \"张三\", \"班级\": \"一班\"},\n    {\"学号\": \"002\", \"姓名\": \"李四\", \"班级\": \"二班\"},\n]\nfor r in records:\n    print(r[\"学号\"], r[\"姓名\"])"
+        },
+        {
+          "id": "pub-db-2",
+          "title": "关系运算与主键外键",
+          "body": "关系数据库的基本运算：**选择**（按条件取行）、**投影**（取列）、**连接**（把两张表按公共属性联合）、并、差、交。\n\n**候选键**：能唯一标识每一行的最小属性组；**主键**（主码）从候选键里选一个；**外键**：某个表里的一个属性，是另一个表的主键，用于建立表间联系。\n\n完整性约束：实体完整性（主键不能为空、不能重复）、参照完整性（外键值必须对应被参照表的主键或为空）、用户定义的完整性。\n\n数据库设计的四个阶段：需求分析 → 概念设计（E-R 图）→ 逻辑设计（关系模式）→ 物理设计。",
+          "code": "\"\"\"\n关系运算要点:\n  选择 select  -> 选行(按条件)\n  投影 project -> 选列(可能的组合)\n  连接 join    -> 按公共属性合并两表\n\n实体完整性: 主键(PK)非空且唯一\n参照完整性: 外键(FK)必须指向存在的主键\n\"\"\""
+        },
+        {
+          "id": "pub-db-3",
+          "title": "基本 SQL 操作概念",
+          "body": "SQL 是结构化查询语言，分为：数据定义（DDL，如 `CREATE TABLE`、`DROP`）、数据操纵（DML，如 `SELECT`、`INSERT`、`UPDATE`、`DELETE`）、数据控制（DCL，如 `GRANT`）。\n\n`SELECT` 的基本形式：`SELECT 列 FROM 表 WHERE 条件`。`WHERE` 是对行的筛选，对应关系演算中的**选择**；`SELECT` 后列出的列，对应**投影**。\n\n常用子句：`ORDER BY` 排序、`GROUP BY` 分组、`HAVING` 对分组结果过滤。注意考试里的 SQL 只考概念与常见写法，不必背复杂语法。",
+          "code": "# 用小例子理解 SELECT ... WHERE 对应\"选择+投影\"\nrows = [\n    {\"id\": 1, \"score\": 90},\n    {\"id\": 2, \"score\": 55},\n]\n# 选择: WHERE score >= 60\npassed = [r for r in rows if r[\"score\"] >= 60]\n# 投影: SELECT id\nprint([r[\"id\"] for r in passed])   # [1]"
+        }
+      ]
+    }
+  ]
+}

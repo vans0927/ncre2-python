@@ -1,0 +1,18 @@
+{
+  "papers": [
+    {
+      "id": "sample-1",
+      "title": "样卷 1（2027 版大纲）",
+      "durationSec": 7200,
+      "choiceRule": { "count": 40 },
+      "opIds": [
+        "op-basic-01",
+        "op-basic-02",
+        "op-basic-03",
+        "op-simple-01",
+        "op-simple-02",
+        "op-comp-01"
+      ]
+    }
+  ]
+}

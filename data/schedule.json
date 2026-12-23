@@ -1,0 +1,1555 @@
+{
+ "version": 1,
+ "examDate": "2027-03-27",
+ "startDate": "2027-01-11",
+ "endDate": "2027-03-26",
+ "note": "75 天逐日计划（2027-01-11 起）。若假期起始日不同，只改 startDate 与各天日期，任务顺序不变。",
+ "phases": [
+  {
+   "id": "p1",
+   "name": "第 1 阶段 · 打地基",
+   "from": "2027-01-11",
+   "to": "2027-02-07",
+   "desc": "4 周把 8 个 Python 模块 + 4 个公共基础模块过一遍，每个模块学完就刷题；每周六加一道操作题，先把「在 IDLE 里写代码」的手感建起来。",
+   "days": 28
+  },
+  {
+   "id": "p2",
+   "name": "第 2 阶段 · 专项与操作题",
+   "from": "2027-02-08",
+   "to": "2027-02-28",
+   "desc": "3 周主攻 60 分的操作题：基本操作、文件读写、turtle、jieba、CSV/综合应用各练一遍；每周六整卷模考，周日复盘。",
+   "days": 21
+  },
+  {
+   "id": "p3",
+   "name": "第 3 阶段 · 模考冲刺",
+   "from": "2027-03-01",
+   "to": "2027-03-21",
+   "desc": "3 周整卷模考 + 错题清零，重点练时间分配和弱项。开学后照常执行，每天 30~60 分钟就够。",
+   "days": 21
+  },
+  {
+   "id": "p4",
+   "name": "考前 5 天 · 保温",
+   "from": "2027-03-22",
+   "to": "2027-03-26",
+   "desc": "每天 ≤30 分钟，只看错题和知识点卡，不学新东西，不熬夜，把状态调到考试那天。",
+   "days": 5
+  }
+ ],
+ "days": [
+  {
+   "date": "2027-01-11",
+   "day": 1,
+   "week": 1,
+   "weekday": "周一",
+   "phase": "p1",
+   "theme": "模块 1：Python 语言基础语法元素",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "learn",
+     "moduleId": "py-basic",
+     "text": "读「Python 语言基础语法元素」的全部卡片，示例代码在电脑 IDLE 里手敲一遍"
+    },
+    {
+     "type": "practice",
+     "moduleId": "py-basic",
+     "count": 10,
+     "text": "做该模块专项练习 10 题，错题自动进错题本"
+    }
+   ],
+   "check": "能不查资料写出「输入两个数、输出它们的和与差」；练习正确率 ≥70%"
+  },
+  {
+   "date": "2027-01-12",
+   "day": 2,
+   "week": 1,
+   "weekday": "周二",
+   "phase": "p1",
+   "theme": "Python 语言基础语法元素 巩固",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "py-basic",
+     "count": 10,
+     "text": "再做 10 题（同一模块，换一批题）"
+    },
+    {
+     "type": "wrong",
+     "text": "打开错题本，把昨天错的题重做一遍，连对两次才算过"
+    }
+   ],
+   "check": "该模块正确率 ≥80%，错题本里这个模块的题清零"
+  },
+  {
+   "date": "2027-01-13",
+   "day": 3,
+   "week": 1,
+   "weekday": "周三",
+   "phase": "p1",
+   "theme": "模块 2：Python 基本数据类型",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "learn",
+     "moduleId": "py-datatype",
+     "text": "读「Python 基本数据类型」的全部卡片，示例代码手敲一遍"
+    },
+    {
+     "type": "practice",
+     "moduleId": "py-datatype",
+     "count": 10,
+     "text": "做该模块专项练习 10 题"
+    }
+   ],
+   "check": "能说出 'abcdef'[1:4] 的结果，会用 format 输出两位小数"
+  },
+  {
+   "date": "2027-01-14",
+   "day": 4,
+   "week": 1,
+   "weekday": "周四",
+   "phase": "p1",
+   "theme": "Python 基本数据类型 巩固",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "py-datatype",
+     "count": 10,
+     "text": "再做 10 题"
+    },
+    {
+     "type": "wrong",
+     "text": "错题本重做（限本模块）"
+    }
+   ],
+   "check": "该模块正确率 ≥80%"
+  },
+  {
+   "date": "2027-01-15",
+   "day": 5,
+   "week": 1,
+   "weekday": "周五",
+   "phase": "p1",
+   "theme": "公共基础：计算机系统基础（公共基础）",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "learn",
+     "moduleId": "pub-system",
+     "text": "读「计算机系统基础（公共基础）」卡片（纯记忆内容，读两遍）"
+    },
+    {
+     "type": "practice",
+     "moduleId": "pub-system",
+     "count": 10,
+     "text": "做该模块专项练习 10 题"
+    }
+   ],
+   "check": "能把二进制 1011 转成十进制，说出 1GB 是多少 MB"
+  },
+  {
+   "date": "2027-01-16",
+   "day": 6,
+   "week": 1,
+   "weekday": "周六",
+   "phase": "p1",
+   "theme": "周综合 + 操作题入门",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "all",
+     "count": 20,
+     "text": "全部模块混合练习 20 题（检验前几天的学习）"
+    },
+    {
+     "type": "ops",
+     "opId": "op-basic-01",
+     "text": "操作题 op-basic-01：在电脑上「复制题目→自己写→运行判分」，拿到满分再看参考答案"
+    }
+   ],
+   "check": "混合练习正确率 ≥65%，操作题拿到该题全部分数"
+  },
+  {
+   "date": "2027-01-17",
+   "day": 7,
+   "week": 1,
+   "weekday": "周日",
+   "phase": "p1",
+   "theme": "周日复盘（半天）",
+   "minutes": 45,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "把本周所有错题重做一遍，错的再看解析"
+    },
+    {
+     "type": "manual",
+     "text": "用 15 分钟把本周的两张知识点卡在纸上默写一遍要点；剩下时间休息"
+    }
+   ],
+   "check": "本周错题清零或只剩 1~2 道"
+  },
+  {
+   "date": "2027-01-18",
+   "day": 8,
+   "week": 2,
+   "weekday": "周一",
+   "phase": "p1",
+   "theme": "模块 1：程序控制结构",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "learn",
+     "moduleId": "py-control",
+     "text": "读「程序控制结构」的全部卡片，示例代码在电脑 IDLE 里手敲一遍"
+    },
+    {
+     "type": "practice",
+     "moduleId": "py-control",
+     "count": 10,
+     "text": "做该模块专项练习 10 题，错题自动进错题本"
+    }
+   ],
+   "check": "能独立写出 1~100 奇数和；练习正确率 ≥70%"
+  },
+  {
+   "date": "2027-01-19",
+   "day": 9,
+   "week": 2,
+   "weekday": "周二",
+   "phase": "p1",
+   "theme": "程序控制结构 巩固",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "py-control",
+     "count": 10,
+     "text": "再做 10 题（同一模块，换一批题）"
+    },
+    {
+     "type": "wrong",
+     "text": "打开错题本，把昨天错的题重做一遍，连对两次才算过"
+    }
+   ],
+   "check": "该模块正确率 ≥80%，错题本里这个模块的题清零"
+  },
+  {
+   "date": "2027-01-20",
+   "day": 10,
+   "week": 2,
+   "weekday": "周三",
+   "phase": "p1",
+   "theme": "模块 2：函数与代码复用",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "learn",
+     "moduleId": "py-func",
+     "text": "读「函数与代码复用」的全部卡片，示例代码手敲一遍"
+    },
+    {
+     "type": "practice",
+     "moduleId": "py-func",
+     "count": 10,
+     "text": "做该模块专项练习 10 题"
+    }
+   ],
+   "check": "能写出带默认参数的函数并解释它返回什么"
+  },
+  {
+   "date": "2027-01-21",
+   "day": 11,
+   "week": 2,
+   "weekday": "周四",
+   "phase": "p1",
+   "theme": "函数与代码复用 巩固",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "py-func",
+     "count": 10,
+     "text": "再做 10 题"
+    },
+    {
+     "type": "wrong",
+     "text": "错题本重做（限本模块）"
+    }
+   ],
+   "check": "该模块正确率 ≥80%"
+  },
+  {
+   "date": "2027-01-22",
+   "day": 12,
+   "week": 2,
+   "weekday": "周五",
+   "phase": "p1",
+   "theme": "公共基础：基本数据结构与算法（公共基础）",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "learn",
+     "moduleId": "pub-ds",
+     "text": "读「基本数据结构与算法（公共基础）」卡片（纯记忆内容，读两遍）"
+    },
+    {
+     "type": "practice",
+     "moduleId": "pub-ds",
+     "count": 10,
+     "text": "做该模块专项练习 10 题"
+    }
+   ],
+   "check": "能说出栈和队列的区别，知道查找/排序算法的复杂度量级"
+  },
+  {
+   "date": "2027-01-23",
+   "day": 13,
+   "week": 2,
+   "weekday": "周六",
+   "phase": "p1",
+   "theme": "周综合 + 操作题入门",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "all",
+     "count": 20,
+     "text": "全部模块混合练习 20 题（检验前几天的学习）"
+    },
+    {
+     "type": "ops",
+     "opId": "op-basic-02",
+     "text": "操作题 op-basic-02：在电脑上「复制题目→自己写→运行判分」，拿到满分再看参考答案"
+    }
+   ],
+   "check": "混合练习正确率 ≥65%，操作题拿到该题全部分数"
+  },
+  {
+   "date": "2027-01-24",
+   "day": 14,
+   "week": 2,
+   "weekday": "周日",
+   "phase": "p1",
+   "theme": "周日复盘（半天）",
+   "minutes": 45,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "把本周所有错题重做一遍，错的再看解析"
+    },
+    {
+     "type": "manual",
+     "text": "用 15 分钟把本周的两张知识点卡在纸上默写一遍要点；剩下时间休息"
+    }
+   ],
+   "check": "本周错题清零或只剩 1~2 道"
+  },
+  {
+   "date": "2027-01-25",
+   "day": 15,
+   "week": 3,
+   "weekday": "周一",
+   "phase": "p1",
+   "theme": "模块 1：组合数据类型",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "learn",
+     "moduleId": "py-composite",
+     "text": "读「组合数据类型」的全部卡片，示例代码在电脑 IDLE 里手敲一遍"
+    },
+    {
+     "type": "practice",
+     "moduleId": "py-composite",
+     "count": 10,
+     "text": "做该模块专项练习 10 题，错题自动进错题本"
+    }
+   ],
+   "check": "能用字典统计一段文字里每个字出现的次数"
+  },
+  {
+   "date": "2027-01-26",
+   "day": 16,
+   "week": 3,
+   "weekday": "周二",
+   "phase": "p1",
+   "theme": "组合数据类型 巩固",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "py-composite",
+     "count": 10,
+     "text": "再做 10 题（同一模块，换一批题）"
+    },
+    {
+     "type": "wrong",
+     "text": "打开错题本，把昨天错的题重做一遍，连对两次才算过"
+    }
+   ],
+   "check": "该模块正确率 ≥80%，错题本里这个模块的题清零"
+  },
+  {
+   "date": "2027-01-27",
+   "day": 17,
+   "week": 3,
+   "weekday": "周三",
+   "phase": "p1",
+   "theme": "模块 2：文件与数据格式化",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "learn",
+     "moduleId": "py-file",
+     "text": "读「文件与数据格式化」的全部卡片，示例代码手敲一遍"
+    },
+    {
+     "type": "practice",
+     "moduleId": "py-file",
+     "count": 10,
+     "text": "做该模块专项练习 10 题"
+    }
+   ],
+   "check": "能读一个文本文件、统计行数并写进另一个文件"
+  },
+  {
+   "date": "2027-01-28",
+   "day": 18,
+   "week": 3,
+   "weekday": "周四",
+   "phase": "p1",
+   "theme": "文件与数据格式化 巩固",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "py-file",
+     "count": 10,
+     "text": "再做 10 题"
+    },
+    {
+     "type": "wrong",
+     "text": "错题本重做（限本模块）"
+    }
+   ],
+   "check": "该模块正确率 ≥80%"
+  },
+  {
+   "date": "2027-01-29",
+   "day": 19,
+   "week": 3,
+   "weekday": "周五",
+   "phase": "p1",
+   "theme": "公共基础：程序设计基础与软件工程（公共基础）",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "learn",
+     "moduleId": "pub-se",
+     "text": "读「程序设计基础与软件工程（公共基础）」卡片（纯记忆内容，读两遍）"
+    },
+    {
+     "type": "practice",
+     "moduleId": "pub-se",
+     "count": 10,
+     "text": "做该模块专项练习 10 题"
+    }
+   ],
+   "check": "能说出结构化程序的三种基本结构，区分黑盒测试与白盒测试"
+  },
+  {
+   "date": "2027-01-30",
+   "day": 20,
+   "week": 3,
+   "weekday": "周六",
+   "phase": "p1",
+   "theme": "周综合 + 操作题入门",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "all",
+     "count": 20,
+     "text": "全部模块混合练习 20 题（检验前几天的学习）"
+    },
+    {
+     "type": "ops",
+     "opId": "op-basic-03",
+     "text": "操作题 op-basic-03：在电脑上「复制题目→自己写→运行判分」，拿到满分再看参考答案"
+    }
+   ],
+   "check": "混合练习正确率 ≥65%，操作题拿到该题全部分数"
+  },
+  {
+   "date": "2027-01-31",
+   "day": 21,
+   "week": 3,
+   "weekday": "周日",
+   "phase": "p1",
+   "theme": "周日复盘（半天）",
+   "minutes": 45,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "把本周所有错题重做一遍，错的再看解析"
+    },
+    {
+     "type": "manual",
+     "text": "用 15 分钟把本周的两张知识点卡在纸上默写一遍要点；剩下时间休息"
+    }
+   ],
+   "check": "本周错题清零或只剩 1~2 道"
+  },
+  {
+   "date": "2027-02-01",
+   "day": 22,
+   "week": 4,
+   "weekday": "周一",
+   "phase": "p1",
+   "theme": "模块 1：程序设计方法：模块与标准库",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "learn",
+     "moduleId": "py-design",
+     "text": "读「程序设计方法：模块与标准库」的全部卡片，示例代码在电脑 IDLE 里手敲一遍"
+    },
+    {
+     "type": "practice",
+     "moduleId": "py-design",
+     "count": 10,
+     "text": "做该模块专项练习 10 题，错题自动进错题本"
+    }
+   ],
+   "check": "能说出 import 与 from … import 的区别，会用 random.randint"
+  },
+  {
+   "date": "2027-02-02",
+   "day": 23,
+   "week": 4,
+   "weekday": "周二",
+   "phase": "p1",
+   "theme": "程序设计方法：模块与标准库 巩固",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "py-design",
+     "count": 10,
+     "text": "再做 10 题（同一模块，换一批题）"
+    },
+    {
+     "type": "wrong",
+     "text": "打开错题本，把昨天错的题重做一遍，连对两次才算过"
+    }
+   ],
+   "check": "该模块正确率 ≥80%，错题本里这个模块的题清零"
+  },
+  {
+   "date": "2027-02-03",
+   "day": 24,
+   "week": 4,
+   "weekday": "周三",
+   "phase": "p1",
+   "theme": "模块 2：计算生态：第三方库常识",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "learn",
+     "moduleId": "py-eco",
+     "text": "读「计算生态：第三方库常识」的全部卡片，示例代码手敲一遍"
+    },
+    {
+     "type": "practice",
+     "moduleId": "py-eco",
+     "count": 10,
+     "text": "做该模块专项练习 10 题"
+    }
+   ],
+   "check": "能说出 jieba.lcut 返回什么类型，知道 PyInstaller 是干什么的"
+  },
+  {
+   "date": "2027-02-04",
+   "day": 25,
+   "week": 4,
+   "weekday": "周四",
+   "phase": "p1",
+   "theme": "计算生态：第三方库常识 巩固",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "py-eco",
+     "count": 10,
+     "text": "再做 10 题"
+    },
+    {
+     "type": "wrong",
+     "text": "错题本重做（限本模块）"
+    }
+   ],
+   "check": "该模块正确率 ≥80%"
+  },
+  {
+   "date": "2027-02-05",
+   "day": 26,
+   "week": 4,
+   "weekday": "周五",
+   "phase": "p1",
+   "theme": "公共基础：数据库设计基础（公共基础）",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "learn",
+     "moduleId": "pub-db",
+     "text": "读「数据库设计基础（公共基础）」卡片（纯记忆内容，读两遍）"
+    },
+    {
+     "type": "practice",
+     "moduleId": "pub-db",
+     "count": 10,
+     "text": "做该模块专项练习 10 题"
+    }
+   ],
+   "check": "能说出主键与候选键的区别，E-R 图怎么转成表"
+  },
+  {
+   "date": "2027-02-06",
+   "day": 27,
+   "week": 4,
+   "weekday": "周六",
+   "phase": "p1",
+   "theme": "周综合 + 操作题入门",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "all",
+     "count": 20,
+     "text": "全部模块混合练习 20 题（检验前几天的学习）"
+    },
+    {
+     "type": "ops",
+     "opId": "op-simple-01",
+     "text": "操作题 op-simple-01：在电脑上「复制题目→自己写→运行判分」，拿到满分再看参考答案"
+    }
+   ],
+   "check": "混合练习正确率 ≥65%，操作题拿到该题全部分数"
+  },
+  {
+   "date": "2027-02-07",
+   "day": 28,
+   "week": 4,
+   "weekday": "周日",
+   "phase": "p1",
+   "theme": "周日复盘（半天）",
+   "minutes": 45,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "把本周所有错题重做一遍，错的再看解析"
+    },
+    {
+     "type": "manual",
+     "text": "用 15 分钟把本周的两张知识点卡在纸上默写一遍要点；剩下时间休息"
+    }
+   ],
+   "check": "本周错题清零或只剩 1~2 道"
+  },
+  {
+   "date": "2027-02-08",
+   "day": 29,
+   "week": 5,
+   "weekday": "周一",
+   "phase": "p2",
+   "theme": "操作题专项：基本操作",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "ops",
+     "opId": "op-basic-01",
+     "text": "限时 15 分钟重做 op-basic-01（不看答案）"
+    },
+    {
+     "type": "manual",
+     "text": "在 IDLE 里手写：从键盘读 5 个数、输出平均值（保留 2 位小数）"
+    }
+   ],
+   "check": "15 分钟内写出 compute 类基本操作题"
+  },
+  {
+   "date": "2027-02-09",
+   "day": 30,
+   "week": 5,
+   "weekday": "周二",
+   "phase": "p2",
+   "theme": "文件读写套路",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "ops",
+     "opId": "op-basic-03",
+     "text": "限时做 op-basic-03"
+    },
+    {
+     "type": "manual",
+     "text": "在 IDLE 里写：读一个 .txt 文件，统计行数与非空行数并 print"
+    }
+   ],
+   "check": "能独立写出「打开文件→读→统计→输出」5 行代码"
+  },
+  {
+   "date": "2027-02-10",
+   "day": 31,
+   "week": 5,
+   "weekday": "周三",
+   "phase": "p2",
+   "theme": "简单应用：turtle 画图",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "ops",
+     "opId": "op-simple-01",
+     "text": "限时做 op-simple-01"
+    },
+    {
+     "type": "manual",
+     "text": "在 IDLE 里用 turtle 画正方形、正三角形、圆各一个（forward/left/circle/penup/goto 都要试到）"
+    }
+   ],
+   "check": "能默写出 turtle 画正 n 边形的 for 循环模板"
+  },
+  {
+   "date": "2027-02-11",
+   "day": 32,
+   "week": 5,
+   "weekday": "周四",
+   "phase": "p2",
+   "theme": "简单应用：jieba 与词频",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "ops",
+     "opId": "op-simple-02",
+     "text": "限时做 op-simple-02"
+    },
+    {
+     "type": "manual",
+     "text": "在 IDLE 里试 jieba：import jieba; print(jieba.lcut('我爱北京天安门'))；再写一段统计词频并输出前 3 名"
+    }
+   ],
+   "check": "能写出 jieba.lcut + 字典计数 + sorted 取前 3 的 8 行代码"
+  },
+  {
+   "date": "2027-02-12",
+   "day": 33,
+   "week": 5,
+   "weekday": "周五",
+   "phase": "p2",
+   "theme": "弱项：文件与格式专项",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "py-file",
+     "count": 10,
+     "text": "py-file 模块专项 10 题，全对为过"
+    },
+    {
+     "type": "practice",
+     "moduleId": "py-eco",
+     "count": 10,
+     "text": "py-eco 模块专项 10 题"
+    }
+   ],
+   "check": "两个模块各 ≥8/10"
+  },
+  {
+   "date": "2027-02-13",
+   "day": 34,
+   "week": 5,
+   "weekday": "周六",
+   "phase": "p2",
+   "theme": "整卷模考 1（120 分钟）",
+   "minutes": 120,
+   "tasks": [
+    {
+     "type": "exam",
+     "paperId": "sample-1",
+     "text": "完整模考样卷 1：120 分钟计时，选择题 40 题 + 操作题 6 题；操作题用「运行判分」"
+    }
+   ],
+   "check": "整卷 ≥60 分；记下丢分最多的题型"
+  },
+  {
+   "date": "2027-02-14",
+   "day": 35,
+   "week": 5,
+   "weekday": "周日",
+   "phase": "p2",
+   "theme": "周日复盘（半天）",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "模考与本周的错题全部重做"
+    },
+    {
+     "type": "manual",
+     "text": "把模考里操作题没拿满分的两道题，从头重写一遍"
+    }
+   ],
+   "check": "错题本清零；能说出 3 个丢分原因"
+  },
+  {
+   "date": "2027-02-15",
+   "day": 36,
+   "week": 6,
+   "weekday": "周一",
+   "phase": "p2",
+   "theme": "综合应用：文件 + 统计",
+   "minutes": 120,
+   "tasks": [
+    {
+     "type": "ops",
+     "opId": "op-comp-01",
+     "text": "限时 25 分钟做 op-comp-01 综合应用题"
+    },
+    {
+     "type": "manual",
+     "text": "自己再写一遍：读英文文本→按空格/标点切词→字典计数→排序输出前 3"
+    }
+   ],
+   "check": "综合应用题拿到 ≥12/20 分"
+  },
+  {
+   "date": "2027-02-16",
+   "day": 37,
+   "week": 6,
+   "weekday": "周二",
+   "phase": "p2",
+   "theme": "综合应用：CSV 统计",
+   "minutes": 90,
+   "tasks": [
+    {
+     "type": "manual",
+     "text": "在 IDLE 里用 csv 模块：读一个 CSV，求某列平均值并按另一列排序输出（自己造 5 行数据）"
+    }
+   ],
+   "check": "能写出 csv.reader 循环 + float 转换 + sum/len"
+  },
+  {
+   "date": "2027-02-17",
+   "day": 38,
+   "week": 6,
+   "weekday": "周三",
+   "phase": "p2",
+   "theme": "公共基础一轮：系统与数据结构",
+   "minutes": 75,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "pub-system",
+     "count": 10,
+     "text": "pub-system 10 题"
+    },
+    {
+     "type": "practice",
+     "moduleId": "pub-ds",
+     "count": 10,
+     "text": "pub-ds 10 题"
+    },
+    {
+     "type": "learn",
+     "moduleId": "pub-system",
+     "text": "回看 pub-system 卡片上错的点"
+    }
+   ],
+   "check": "两模块合计 ≥70%"
+  },
+  {
+   "date": "2027-02-18",
+   "day": 39,
+   "week": 6,
+   "weekday": "周四",
+   "phase": "p2",
+   "theme": "公共基础一轮：软件工程与数据库",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "pub-se",
+     "count": 10,
+     "text": "pub-se 10 题"
+    },
+    {
+     "type": "practice",
+     "moduleId": "pub-db",
+     "count": 10,
+     "text": "pub-db 10 题"
+    }
+   ],
+   "check": "两模块合计 ≥70%"
+  },
+  {
+   "date": "2027-02-19",
+   "day": 40,
+   "week": 6,
+   "weekday": "周五",
+   "phase": "p2",
+   "theme": "弱项专项（按错题本）",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "先看错题本里现在哪两个模块错得最多，再去「练」里各做 10 题"
+    }
+   ],
+   "check": "错题最多的两个模块正确率提到 ≥80%"
+  },
+  {
+   "date": "2027-02-20",
+   "day": 41,
+   "week": 6,
+   "weekday": "周六",
+   "phase": "p2",
+   "theme": "整卷模考 2",
+   "minutes": 120,
+   "tasks": [
+    {
+     "type": "exam",
+     "paperId": "sample-1",
+     "text": "再做一遍样卷 1（体感应明显变快），目标比上次高 8 分以上"
+    }
+   ],
+   "check": "整卷 ≥68 分"
+  },
+  {
+   "date": "2027-02-21",
+   "day": 42,
+   "week": 6,
+   "weekday": "周日",
+   "phase": "p2",
+   "theme": "周日复盘（半天）",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "模考与本周错题重做"
+    },
+    {
+     "type": "manual",
+     "text": "把错题本里连对两次之外的题全部过一遍解析"
+    }
+   ],
+   "check": "错题本剩余 ≤8 题"
+  },
+  {
+   "date": "2027-02-22",
+   "day": 43,
+   "week": 7,
+   "weekday": "周一",
+   "phase": "p2",
+   "theme": "Python 全模块混合练",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "all",
+     "count": 20,
+     "text": "全部模块混合 20 题（计时 25 分钟）"
+    }
+   ],
+   "check": "≥15/20"
+  },
+  {
+   "date": "2027-02-23",
+   "day": 44,
+   "week": 7,
+   "weekday": "周二",
+   "phase": "p2",
+   "theme": "错题本回炉",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "错题本全部重做一遍，每道看是否连对两次能出本"
+    }
+   ],
+   "check": "错题本剩余 ≤5 题"
+  },
+  {
+   "date": "2027-02-24",
+   "day": 45,
+   "week": 7,
+   "weekday": "周三",
+   "phase": "p2",
+   "theme": "操作题限时练（6 题连做）",
+   "minutes": 150,
+   "tasks": [
+    {
+     "type": "manual",
+     "text": "6 道操作题各限时 20 分钟，全部在电脑上写，不看答案；写完再看参考答案"
+    }
+   ],
+   "check": "6 题里 ≥4 题拿满分或接近满分"
+  },
+  {
+   "date": "2027-02-25",
+   "day": 46,
+   "week": 7,
+   "weekday": "周四",
+   "phase": "p2",
+   "theme": "公共基础背诵 + 练习",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "pub-system",
+     "count": 10,
+     "text": "公共基础四模块混合练"
+    },
+    {
+     "type": "practice",
+     "moduleId": "pub-db",
+     "count": 10,
+     "text": "公共基础四模块混合练"
+    },
+    {
+     "type": "manual",
+     "text": "公共基础 4 块知识点卡快速过一遍"
+    }
+   ],
+   "check": "公共基础正确率 ≥75%"
+  },
+  {
+   "date": "2027-02-26",
+   "day": 47,
+   "week": 7,
+   "weekday": "周五",
+   "phase": "p2",
+   "theme": "考前弱项清扫",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "错题本清零检查：仍有错的题写进「我的」页备注"
+    },
+    {
+     "type": "practice",
+     "moduleId": "all",
+     "count": 10,
+     "text": "最后补 10 题"
+    }
+   ],
+   "check": "错题本清零"
+  },
+  {
+   "date": "2027-02-27",
+   "day": 48,
+   "week": 7,
+   "weekday": "周六",
+   "phase": "p2",
+   "theme": "整卷模考 3（阶段测）",
+   "minutes": 120,
+   "tasks": [
+    {
+     "type": "exam",
+     "paperId": "sample-1",
+     "text": "整卷限时 120 分钟，阶段目标：整卷 ≥65 分"
+    }
+   ],
+   "check": "整卷 ≥65 分且操作题 ≥4/6 拿满分"
+  },
+  {
+   "date": "2027-02-28",
+   "day": 49,
+   "week": 7,
+   "weekday": "周日",
+   "phase": "p2",
+   "theme": "周日复盘（半天）",
+   "minutes": 45,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "模考错题重做 + 看一遍全部知识点卡标题"
+    }
+   ],
+   "check": "能说出自己最容易错的 3 个知识点"
+  },
+  {
+   "date": "2027-03-01",
+   "day": 50,
+   "week": 8,
+   "weekday": "周一",
+   "phase": "p3",
+   "theme": "整卷模考 4",
+   "minutes": 120,
+   "tasks": [
+    {
+     "type": "exam",
+     "paperId": "sample-1",
+     "text": "整卷 120 分钟，这次中途不查资料、不跳题"
+    }
+   ],
+   "check": "整卷 ≥68 分"
+  },
+  {
+   "date": "2027-03-02",
+   "day": 51,
+   "week": 8,
+   "weekday": "周二",
+   "phase": "p3",
+   "theme": "错题本回炉",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "错题本全部重做"
+    }
+   ],
+   "check": "错题清零"
+  },
+  {
+   "date": "2027-03-03",
+   "day": 52,
+   "week": 8,
+   "weekday": "周三",
+   "phase": "p3",
+   "theme": "弱项专项",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "all",
+     "count": 20,
+     "text": "按自己错得最多的模块专练 20 题"
+    }
+   ],
+   "check": "≥16/20"
+  },
+  {
+   "date": "2027-03-04",
+   "day": 53,
+   "week": 8,
+   "weekday": "周四",
+   "phase": "p3",
+   "theme": "操作题限时 6 题",
+   "minutes": 150,
+   "tasks": [
+    {
+     "type": "manual",
+     "text": "6 题限时连做，只写代码不查答案"
+    }
+   ],
+   "check": "6 题里 ≥5 题拿满分"
+  },
+  {
+   "date": "2027-03-05",
+   "day": 54,
+   "week": 8,
+   "weekday": "周五",
+   "phase": "p3",
+   "theme": "选择题 40 题冲刺（40 分钟）",
+   "minutes": 80,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "all",
+     "count": 20,
+     "text": "快速 20 题"
+    },
+    {
+     "type": "exam",
+     "paperId": "sample-1",
+     "text": "只做选择题部分，限时 40 分钟",
+     "choiceOnly": true
+    }
+   ],
+   "check": "选择题 ≥30/40"
+  },
+  {
+   "date": "2027-03-06",
+   "day": 55,
+   "week": 8,
+   "weekday": "周六",
+   "phase": "p3",
+   "theme": "整卷模考 5",
+   "minutes": 120,
+   "tasks": [
+    {
+     "type": "exam",
+     "paperId": "sample-1",
+     "text": "整卷 120 分钟，目标 70+"
+    }
+   ],
+   "check": "整卷 ≥70 分"
+  },
+  {
+   "date": "2027-03-07",
+   "day": 56,
+   "week": 8,
+   "weekday": "周日",
+   "phase": "p3",
+   "theme": "周日复盘（半天）",
+   "minutes": 45,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "错题 + 模考复盘"
+    },
+    {
+     "type": "manual",
+     "text": "休息"
+    }
+   ],
+   "check": "错题清零"
+  },
+  {
+   "date": "2027-03-08",
+   "day": 57,
+   "week": 9,
+   "weekday": "周一",
+   "phase": "p3",
+   "theme": "错题本回炉",
+   "minutes": 45,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "错题本全部重做"
+    }
+   ],
+   "check": "错题清零"
+  },
+  {
+   "date": "2027-03-09",
+   "day": 58,
+   "week": 9,
+   "weekday": "周二",
+   "phase": "p3",
+   "theme": "选择专项 20 题",
+   "minutes": 45,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "all",
+     "count": 20,
+     "text": "全模块 20 题"
+    }
+   ],
+   "check": "≥16/20"
+  },
+  {
+   "date": "2027-03-10",
+   "day": 59,
+   "week": 9,
+   "weekday": "周三",
+   "phase": "p3",
+   "theme": "操作题限时 6 题",
+   "minutes": 150,
+   "tasks": [
+    {
+     "type": "manual",
+     "text": "6 题限时连做"
+    }
+   ],
+   "check": "≥5 题满分"
+  },
+  {
+   "date": "2027-03-11",
+   "day": 60,
+   "week": 9,
+   "weekday": "周四",
+   "phase": "p3",
+   "theme": "公共基础冲刺",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "pub-ds",
+     "count": 10,
+     "text": "公共基础混练"
+    },
+    {
+     "type": "practice",
+     "moduleId": "pub-se",
+     "count": 10,
+     "text": "公共基础混练"
+    },
+    {
+     "type": "manual",
+     "text": "公共基础 4 张卡默写要点"
+    }
+   ],
+   "check": "公共基础 ≥8/10"
+  },
+  {
+   "date": "2027-03-12",
+   "day": 61,
+   "week": 9,
+   "weekday": "周五",
+   "phase": "p3",
+   "theme": "错题清零检查",
+   "minutes": 30,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "错题本清零"
+    }
+   ],
+   "check": "错题本为空"
+  },
+  {
+   "date": "2027-03-13",
+   "day": 62,
+   "week": 9,
+   "weekday": "周六",
+   "phase": "p3",
+   "theme": "整卷模考 6",
+   "minutes": 120,
+   "tasks": [
+    {
+     "type": "exam",
+     "paperId": "sample-1",
+     "text": "最后一次整卷，重点练时间分配：选择 30 分钟、操作题 60 分钟、检查 30 分钟"
+    }
+   ],
+   "check": "整卷 ≥70 分"
+  },
+  {
+   "date": "2027-03-14",
+   "day": 63,
+   "week": 9,
+   "weekday": "周日",
+   "phase": "p3",
+   "theme": "周日休息",
+   "minutes": 30,
+   "tasks": [
+    {
+     "type": "manual",
+     "text": "只过知识点卡，不做新题；早睡"
+    }
+   ],
+   "check": "心情平稳，知道自己薄弱点在哪"
+  },
+  {
+   "date": "2027-03-15",
+   "day": 64,
+   "week": 10,
+   "weekday": "周一",
+   "phase": "p3",
+   "theme": "考前一周：错题本",
+   "minutes": 40,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "错题本最后一遍，只看解析"
+    }
+   ],
+   "check": "错题本为空"
+  },
+  {
+   "date": "2027-03-16",
+   "day": 65,
+   "week": 10,
+   "weekday": "周二",
+   "phase": "p3",
+   "theme": "选择 40 题限时",
+   "minutes": 75,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "all",
+     "count": 20,
+     "text": "快速 20 题"
+    },
+    {
+     "type": "exam",
+     "paperId": "sample-1",
+     "text": "只做选择题，限时 40 分钟",
+     "choiceOnly": true
+    }
+   ],
+   "check": "选择题 ≥30/40"
+  },
+  {
+   "date": "2027-03-17",
+   "day": 66,
+   "week": 10,
+   "weekday": "周三",
+   "phase": "p3",
+   "theme": "操作题 6 题限时",
+   "minutes": 120,
+   "tasks": [
+    {
+     "type": "manual",
+     "text": "6 题限时连做，只练手感，不追求新题"
+    }
+   ],
+   "check": "≥5 题满分"
+  },
+  {
+   "date": "2027-03-18",
+   "day": 67,
+   "week": 10,
+   "weekday": "周四",
+   "phase": "p3",
+   "theme": "公共基础 20 题",
+   "minutes": 50,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "pub-se",
+     "count": 10,
+     "text": "公共基础 10 题"
+    },
+    {
+     "type": "practice",
+     "moduleId": "pub-db",
+     "count": 10,
+     "text": "公共基础 10 题"
+    }
+   ],
+   "check": "≥16/20"
+  },
+  {
+   "date": "2027-03-19",
+   "day": 68,
+   "week": 10,
+   "weekday": "周五",
+   "phase": "p3",
+   "theme": "最后一套整卷（半程）",
+   "minutes": 60,
+   "tasks": [
+    {
+     "type": "exam",
+     "paperId": "sample-1",
+     "text": "只做选择题 + 两道操作题，保持手感，别熬夜"
+    }
+   ],
+   "check": "选择 ≥30/40"
+  },
+  {
+   "date": "2027-03-20",
+   "day": 69,
+   "week": 10,
+   "weekday": "周六",
+   "phase": "p3",
+   "theme": "看知识点卡 + 休息",
+   "minutes": 30,
+   "tasks": [
+    {
+     "type": "manual",
+     "text": "把 12 个模块卡片翻一遍，不背新东西"
+    }
+   ],
+   "check": "状态放松"
+  },
+  {
+   "date": "2027-03-21",
+   "day": 70,
+   "week": 10,
+   "weekday": "周日",
+   "phase": "p3",
+   "theme": "周日休息",
+   "minutes": 15,
+   "tasks": [
+    {
+     "type": "manual",
+     "text": "今天不学习，早睡；检查准考证、身份证、书包"
+    }
+   ],
+   "check": "准备就绪"
+  },
+  {
+   "date": "2027-03-22",
+   "day": 71,
+   "week": 11,
+   "weekday": "周一",
+   "phase": "p4",
+   "theme": "轻量：错题 10 题",
+   "minutes": 30,
+   "tasks": [
+    {
+     "type": "wrong",
+     "text": "错题本随机 10 题（只看解析也算）"
+    }
+   ],
+   "check": "错≤2"
+  },
+  {
+   "date": "2027-03-23",
+   "day": 72,
+   "week": 11,
+   "weekday": "周二",
+   "phase": "p4",
+   "theme": "轻量：看两张卡",
+   "minutes": 30,
+   "tasks": [
+    {
+     "type": "manual",
+     "text": "回看 py-file 与 py-composite 两张卡要点"
+    }
+   ],
+   "check": "能默写关键代码模板"
+  },
+  {
+   "date": "2027-03-24",
+   "day": 73,
+   "week": 11,
+   "weekday": "周三",
+   "phase": "p4",
+   "theme": "轻量：选择 20 题",
+   "minutes": 30,
+   "tasks": [
+    {
+     "type": "practice",
+     "moduleId": "all",
+     "count": 20,
+     "text": "20 题限时 20 分钟"
+    }
+   ],
+   "check": "≥15/20"
+  },
+  {
+   "date": "2027-03-25",
+   "day": 74,
+   "week": 11,
+   "weekday": "周四",
+   "phase": "p4",
+   "theme": "轻量：操作题 1 道",
+   "minutes": 40,
+   "tasks": [
+    {
+     "type": "ops",
+     "opId": "op-comp-01",
+     "text": "只做一道综合应用题找手感"
+    }
+   ],
+   "check": "拿到 ≥15/20"
+  },
+  {
+   "date": "2027-03-26",
+   "day": 75,
+   "week": 11,
+   "weekday": "周五",
+   "phase": "p4",
+   "theme": "考前一天",
+   "minutes": 20,
+   "tasks": [
+    {
+     "type": "manual",
+     "text": "只翻知识点卡；确认考场地址与时间（2027-03-27 上机）、带身份证、提前 40 分钟出门；22:00 前睡觉"
+    }
+   ],
+   "check": "证件、路线、闹钟都确认好"
+  }
+ ]
+}
