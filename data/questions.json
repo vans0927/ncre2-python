@@ -393,5 +393,1892 @@
     "options": ["SELECT", "INSERT", "CREATE TABLE", "UPDATE"],
     "answer": 2,
     "explain": "CREATE TABLE、DROP TABLE 等属于数据定义语言 DDL；SELECT/INSERT/UPDATE/DELETE 属于数据操纵语言 DML。"
-  }
+  },
+
+  {
+      "id": "q-pyb-005",
+      "module": "py-basic",
+      "stem": "Python 里用来表示代码块（语句分组）的语法要素是？",
+      "options": ["一对花括号 {}", "缩进（行首空格）", "关键字 begin/end", "分号 ;"],
+      "answer": 1,
+      "explain": "Python 用缩进表示代码块，同一代码块必须缩进一致。花括号 {} 用来写字典和集合，Python 没有 begin/end 关键字，分号只是可选的分句符。",
+      "level": 1
+    },
+  {
+      "id": "q-pyb-006",
+      "module": "py-basic",
+      "stem": "在 Python 源文件中，表示单行注释的符号是？",
+      "options": ["//", "#", "/*", "--"],
+      "answer": 1,
+      "explain": "# 之后到行尾都是注释。// 是 C/Java 风格，/* */ 是 C 块注释，Python 没有这两种写法；-- 也不是 Python 的注释符。",
+      "level": 1
+    },
+  {
+      "id": "q-pyb-007",
+      "module": "py-basic",
+      "stem": "下列标识符中，可以作为合法变量名的是？",
+      "options": ["2a", "a-b", "_x1", "class"],
+      "answer": 2,
+      "explain": "_x1 以下划线开头，后面都是字母数字，合法。变量名不能以数字开头（2a 错）、不能含减号（a-b 会被当成减法）、不能使用关键字（class 是关键字）。",
+      "level": 1
+    },
+  {
+      "id": "q-pyb-008",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint(\"a\", \"b\", sep=\"-\")\n```",
+      "options": ["a-b", "a b", "ab", "a - b"],
+      "answer": 0,
+      "explain": "print 的 sep 参数指定多个值之间的分隔符，这里设成 -，所以输出 a-b。默认 sep 是空格，对应选项 a b。",
+      "level": 2
+    },
+  {
+      "id": "q-pyb-009",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint(\"a\", end=\"!\")\nprint(\"b\")\n```",
+      "options": ["a!b", "a\\nb!", "a ! b", "a\\nb"],
+      "answer": 0,
+      "explain": "end 参数指定本次 print 结束时输出什么，默认是换行符。第一次结尾输出 ! 不换行，第二次直接接着输出 b，得到 a!b。",
+      "level": 2
+    },
+  {
+      "id": "q-pyb-010",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint(7 // 2, 7 % 2)\n```",
+      "options": ["3 1", "3.5 1", "3 0", "4 1"],
+      "answer": 0,
+      "explain": "// 是整除（向下取整），7 // 2 得 3；% 取余数，7 % 2 得 1。3.5 是 7 / 2 的结果，那是真除法。",
+      "level": 2
+    },
+  {
+      "id": "q-pyb-011",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint(-7 // 2, -7 % 2)\n```",
+      "options": ["-3 -1", "-4 1", "-3 1", "-4 -1"],
+      "answer": 1,
+      "explain": "Python 的 // 向下取整（朝负无穷方向），-7 // 2 = -3.5 向下取整得 -4；余数满足被除数 = 除数×商 + 余数，即 -7 = 2×(-4) + 1，所以余数是 1。这一点和 C 语言的向零截断不同。",
+      "level": 3
+    },
+  {
+      "id": "q-pyb-012",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint(type(3 / 2).__name__)\n```",
+      "options": ["int", "float", "str", "bool"],
+      "answer": 1,
+      "explain": "Python 3 的 / 是真除法，3 / 2 得 1.5，类型是 float。即便 4 / 2 得到 2.0，类型也仍然是 float。",
+      "level": 1
+    },
+  {
+      "id": "q-pyb-013",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint(int(\"12\") + 3)\n```",
+      "options": ["123", "15", "12 3", "报错 TypeError"],
+      "answer": 1,
+      "explain": "int(\"12\") 把字符串转成整数 12，再加 3 得 15。如果不转换直接相加，\"12\" + 3 才会报 TypeError。",
+      "level": 2
+    },
+  {
+      "id": "q-pyb-014",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint(\"3\" + \"4\", 3 + 4)\n```",
+      "options": ["34 7", "7 7", "34 34", "报错 TypeError"],
+      "answer": 0,
+      "explain": "字符串之间的 + 是拼接，得到 \"34\"；数字之间的 + 是算术加法，得到 7。两种 + 含义不同，不能混用。",
+      "level": 2
+    },
+  {
+      "id": "q-pyb-015",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint(eval(\"'ab' * 2\"))\n```",
+      "options": ["abab", "ab2", "['ab', 'ab']", "报错 SyntaxError"],
+      "answer": 0,
+      "explain": "eval 把字符串当作表达式执行，\"'ab' * 2\" 求值得到 'ab' * 2，字符串乘整数是重复拼接，结果是 abab。",
+      "level": 3
+    },
+  {
+      "id": "q-pyb-016",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\na = 1\nb = 2\na, b = b, a\nprint(a, b)\n```",
+      "options": ["1 2", "2 1", "1 1", "报错 SyntaxError"],
+      "answer": 1,
+      "explain": "右边先组成元组 (2, 1)，再依次赋给左边，实现交换，输出 2 1。不需要借助临时变量。",
+      "level": 2
+    },
+  {
+      "id": "q-pyb-017",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint((2 ** 3) ** 2)\n```",
+      "options": ["64", "512", "128", "256"],
+      "answer": 0,
+      "explain": "括号先算，2 ** 3 = 8，再 8 ** 2 = 64。如果不加括号写成 2 ** 3 ** 2，幂运算右结合会得到 512。",
+      "level": 2
+    },
+  {
+      "id": "q-pyb-018",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint(len(\"你好\"))\n```",
+      "options": ["2", "4", "6", "报错"],
+      "answer": 0,
+      "explain": "len() 返回字符个数而不是字节数，\"你好\" 是 2 个字符，所以输出 2。只有按 UTF-8 编码成字节才是 6 个字节。",
+      "level": 1
+    },
+  {
+      "id": "q-pyb-019",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint(bool(\"\"), bool(\"0\"))\n```",
+      "options": ["False False", "False True", "True False", "True True"],
+      "answer": 1,
+      "explain": "空字符串是假值，得 False；非空字符串 \"0\" 也是真值（字符串非空即真），得 True。字符串 \"0\" 和数字 0 不一样。",
+      "level": 2
+    },
+  {
+      "id": "q-pyb-020",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nx = 5\nx += 2 * 3\nprint(x)\n```",
+      "options": ["11", "21", "16", "30"],
+      "answer": 0,
+      "explain": "复合赋值先算右边 2 * 3 = 6，再累加，5 + 6 = 11。不是先 5 + 2 再乘 3。",
+      "level": 3
+    },
+  {
+      "id": "q-pyb-021",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint(10 / 4)\n```",
+      "options": ["2", "2.5", "3", "2.0"],
+      "answer": 1,
+      "explain": "/ 是真除法，10 / 4 = 2.5。想得到整数 2 要用 // 整除。",
+      "level": 1
+    },
+  {
+      "id": "q-pyb-022",
+      "module": "py-basic",
+      "stem": "下面代码的输出是？\n\n```python\nprint(3 == 3.0)\n```",
+      "options": ["True", "False", "3", "报错 TypeError"],
+      "answer": 0,
+      "explain": "Python 比较数值时不区分 int 和 float，3 和 3.0 的数值相等，所以是 True。这一点和比较字符串 \"3\" == 3 不同（那才是 False）。",
+      "level": 3
+    },
+  {
+      "id": "q-pyd-005",
+      "module": "py-datatype",
+      "stem": "`s = \"abcdef\"`，`s[-2]` 的值是？",
+      "options": ["\"b\"", "\"e\"", "\"f\"", "报错 IndexError"],
+      "answer": 1,
+      "explain": "负下标从右往左数，-1 是最后一个字符 f，-2 是倒数第二个 e。下标绝对值超过长度才会 IndexError。",
+      "level": 1
+    },
+  {
+      "id": "q-pyd-006",
+      "module": "py-datatype",
+      "stem": "`s = \"abcdef\"`，`s[::2]` 的值是？",
+      "options": ["\"ace\"", "\"bdf\"", "\"abcdef\"", "\"fedcba\""],
+      "answer": 0,
+      "explain": "s[::2] 是步长为 2 的切片，从头开始每隔一个取一个：下标 0、2、4 得到 a、c、e。步长 -1 才是反转。",
+      "level": 2
+    },
+  {
+      "id": "q-pyd-007",
+      "module": "py-datatype",
+      "stem": "`s = \"Python\"`，`s[:3]` 的值是？",
+      "options": ["\"Pyt\"", "\"yth\"", "\"Pyth\"", "\"Python\""],
+      "answer": 0,
+      "explain": "省略起始下标时默认从 0 开始，结束下标 3 不含，取下标 0、1、2 得到 \"Pyt\"。",
+      "level": 1
+    },
+  {
+      "id": "q-pyd-008",
+      "module": "py-datatype",
+      "stem": "下面代码的输出是？\n\n```python\nprint(\"a-b-c\".split(\"-\"))\n```",
+      "options": ["['a', 'b', 'c']", "['a-b-c']", "('a', 'b', 'c')", "['a', '-', 'b', '-', 'c']"],
+      "answer": 0,
+      "explain": "split(\"-\") 按每个 - 切开，结果是三段的列表（列表用方括号）。不带参数 split() 才按空白拆分。",
+      "level": 2
+    },
+  {
+      "id": "q-pyd-009",
+      "module": "py-datatype",
+      "stem": "下面代码的输出是？\n\n```python\nprint(\"  hi  \".strip())\n```",
+      "options": ["hi", "  hi  ", "  hi", "hi  "],
+      "answer": 0,
+      "explain": "不带参数的 strip() 同时去掉两端空白，得到 \"hi\"。lstrip 只去左边，rstrip 只去右边。",
+      "level": 1
+    },
+  {
+      "id": "q-pyd-010",
+      "module": "py-datatype",
+      "stem": "下面代码的输出是？\n\n```python\nprint(\"banana\".replace(\"a\", \"o\"))\n```",
+      "options": ["bonono", "banana", "bonana", "banono"],
+      "answer": 0,
+      "explain": "replace 默认替换所有出现的位置，三个 a 都变成 o，得到 bonono。要只换一次需写 replace(\"a\", \"o\", 1)。",
+      "level": 2
+    },
+  {
+      "id": "q-pyd-011",
+      "module": "py-datatype",
+      "stem": "下面代码的输出是？\n\n```python\nprint(\"abc\".upper(), \"ABC\".lower(), \"abc\".islower())\n```",
+      "options": ["ABC abc True", "ABC abc False", "abc ABC True", "ABC ABC True"],
+      "answer": 0,
+      "explain": "upper 转大写得 ABC，lower 转小写得 abc；\"abc\" 全是小写字母，islower() 返回 True。",
+      "level": 2
+    },
+  {
+      "id": "q-pyd-012",
+      "module": "py-datatype",
+      "stem": "执行 `\"abc\".index(\"z\")` 的结果是？",
+      "options": ["-1", "0", "None", "抛出 ValueError"],
+      "answer": 3,
+      "explain": "index() 找不到子串时抛 ValueError，而不是返回 -1；find() 找不到才返回 -1。这是常用的区分点。",
+      "level": 2
+    },
+  {
+      "id": "q-pyd-013",
+      "module": "py-datatype",
+      "stem": "`\"{:.1f}\"`.format(2.35) 的结果是？",
+      "options": ["\"2.4\"", "\"2.3\"", "\"2.35\"", "\"2\""],
+      "answer": 0,
+      "explain": "2.35 在二进制浮点里实际是 2.3500000000000000888...，比 2.35 略大，四舍五入到 1 位小数得 2.4。浮点舍入不能完全按十进制直觉判断，2.675 反而因为略小而得 2.67。",
+      "level": 3
+    },
+  {
+      "id": "q-pyd-014",
+      "module": "py-datatype",
+      "stem": "`\"{0}{1}{0}\".format(\"a\", \"b\")` 的结果是？",
+      "options": ["\"aba\"", "\"abb\"", "\"aab\"", "报错"],
+      "answer": 0,
+      "explain": "格式串里的 {0} 表示第 0 个参数，{1} 表示第 1 个参数，可以重复引用。所以依次是 a、b、a，得到 aba。",
+      "level": 2
+    },
+  {
+      "id": "q-pyd-015",
+      "module": "py-datatype",
+      "stem": "`\"{:*^7}\"`.format(\"ab\") 的结果是？",
+      "options": ["\"****ab*\"", "\"**ab***\"", "\"***ab**\"", "\"ab*****\""],
+      "answer": 1,
+      "explain": "格式说明中 * 是填充字符，^ 表示居中对齐，7 是总宽度。ab 占 2 格，左右各补 2.5 格，多出的一个放在右边：左边 2 个星、右边 3 个星，得到 **ab***。",
+      "level": 3
+    },
+  {
+      "id": "q-pyd-016",
+      "module": "py-datatype",
+      "stem": "下面代码的输出是？\n\n```python\nprint(\"a\" in \"cat\", \"a\" in \"dog\")\n```",
+      "options": ["True False", "False True", "True True", "False False"],
+      "answer": 0,
+      "explain": "\"a\" 在 \"cat\" 中，得 True；\"dog\" 里没有 a，得 False。in 对字符串做子串包含判断。",
+      "level": 1
+    },
+  {
+      "id": "q-pyd-017",
+      "module": "py-datatype",
+      "stem": "下面代码的输出是？\n\n```python\nprint(\"3 + 4\")\n```",
+      "options": ["7", "\"7\"", "3 + 4", "报错 TypeError"],
+      "answer": 2,
+      "explain": "print 只负责输出，引号里的内容原样打印，不会计算，所以输出 3 + 4。要算出来必须去掉引号写 print(3 + 4)。",
+      "level": 1
+    },
+  {
+      "id": "q-pyd-018",
+      "module": "py-datatype",
+      "stem": "下面代码的输出是？\n\n```python\nprint(round(2.675, 2))\n```",
+      "options": ["2.68", "2.67", "2.7", "3.0"],
+      "answer": 1,
+      "explain": "2.675 在二进制浮点中实际略小于 2.675（约为 2.6749999...），round 到 2 位小数得 2.67。若想要四舍五入的十进制结果，应改用 Decimal 或先用字符串格式化。",
+      "level": 3
+    },
+  {
+      "id": "q-pyd-019",
+      "module": "py-datatype",
+      "stem": "下面代码的输出是？\n\n```python\nprint(\"abc\".startswith(\"ab\"), \"abc\".endswith(\"bc\"))\n```",
+      "options": ["True True", "True False", "False True", "False False"],
+      "answer": 0,
+      "explain": "startswith 判断是否以某子串开头，\"abc\" 以 ab 开头得 True；endswith 判断是否以某子串结尾，以 bc 结尾也得 True。",
+      "level": 2
+    },
+  {
+      "id": "q-pyd-020",
+      "module": "py-datatype",
+      "stem": "下面代码的输出是？\n\n```python\nprint(int(3.99), int(-3.99))\n```",
+      "options": ["3 -3", "4 -4", "3 -4", "4 -3"],
+      "answer": 0,
+      "explain": "int() 对浮点数向零截断：正数 3.99 变 3，负数 -3.99 变 -3。和 round 不同，round(3.99) 是 4，int 只砍掉小数部分。",
+      "level": 2
+    },
+  {
+      "id": "q-ctl-005",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nx = 3\nif x > 4:\n    print(\"A\")\nelif x == 3:\n    print(\"B\")\nelse:\n    print(\"C\")\n```",
+      "options": ["A", "B", "C", "什么都不输出"],
+      "answer": 1,
+      "explain": "x 是 3，不满足 x > 4，进入 elif，x == 3 成立，打印 B。elif 只在前面条件都不成立时才检查。",
+      "level": 1
+    },
+  {
+      "id": "q-ctl-006",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nprint(list(range(1, 10, 3)))\n```",
+      "options": ["[1, 2, 3, 4, 5, 6, 7, 8, 9]", "[1, 4, 7]", "[1, 4, 7, 10]", "[3, 6, 9]"],
+      "answer": 1,
+      "explain": "range(1, 10, 3) 从 1 开始、步长 3、不含终点 10，得到 1、4、7（下一个 10 已超出）。",
+      "level": 2
+    },
+  {
+      "id": "q-ctl-007",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nfor i in range(3):\n    print(i, end=\"\")\n```",
+      "options": ["012", "123", "0 1 2", "012\\n"],
+      "answer": 0,
+      "explain": "range(3) 得到 0、1、2；end=\"\" 让每次输出后不换行，依次打印得到 012。",
+      "level": 2
+    },
+  {
+      "id": "q-ctl-008",
+      "module": "py-control",
+      "stem": "下面代码输出的内容是什么？\n\n```python\nfor i in range(3):\n    for j in range(2):\n        print(i, j)\n```",
+      "options": ["0 0\n0 1\n1 0\n1 1\n2 0\n2 1", "0 0\n0 1\n1 0\n1 1", "0 0\n1 1\n2 2", "0 1\n1 0"],
+      "answer": 0,
+      "explain": "外层 3 次、内层 2 次，共 3 × 2 = 6 行，每行是 (i, j)。判断循环次数要把两层乘起来。",
+      "level": 2
+    },
+  {
+      "id": "q-ctl-009",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\ns = 0\nfor i in range(1, 6):\n    if i == 3:\n        break\n    s += i\nprint(s)\n```",
+      "options": ["15", "3", "6", "10"],
+      "answer": 1,
+      "explain": "循环累加 1、2，到 i = 3 时遇到 break 直接跳出，3 没有累加，s = 1 + 2 = 3。break 之后的语句都不执行。",
+      "level": 2
+    },
+  {
+      "id": "q-ctl-010",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nn = 10\nwhile n > 0:\n    n -= 3\nprint(n)\n```",
+      "options": ["-2", "-1", "0", "1"],
+      "answer": 0,
+      "explain": "n 依次是 10、7、4、1、-2；当 n = -2 时不再满足 n > 0，循环结束，输出 -2。注意跳过的不是 0。",
+      "level": 3
+    },
+  {
+      "id": "q-ctl-011",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nfor i in range(5):\n    if i == 2:\n        break\nelse:\n    print(\"else\")\n```",
+      "options": ["什么都不输出", "输出 else", "输出 2", "报错"],
+      "answer": 0,
+      "explain": "循环在 i = 2 时被 break 打断，for-else 的 else 只在正常走完循环时才执行，所以什么都不输出。",
+      "level": 2
+    },
+  {
+      "id": "q-ctl-012",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nfor i in range(2, 10):\n    if i % 3 == 0:\n        print(i, end=\" \")\n```",
+      "options": ["3 6 9 ", "2 4 6 8 ", "3 6 ", "6 9 "],
+      "answer": 0,
+      "explain": "range(2, 10) 是 2 到 9，其中能被 3 整除的是 3、6、9，各打印后跟一个空格，得到 \"3 6 9 \"。",
+      "level": 2
+    },
+  {
+      "id": "q-ctl-013",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nx = 0\nwhile x < 3:\n    x += 1\nelse:\n    print(x)\n```",
+      "options": ["3", "2", "0", "什么都不输出"],
+      "answer": 0,
+      "explain": "while 循环正常结束（条件不成立，不是 break）时执行 else。x 从 0 加到 3，条件 x < 3 不成立后输出 3。",
+      "level": 3
+    },
+  {
+      "id": "q-ctl-014",
+      "module": "py-control",
+      "stem": "执行 `for i in range(10, 0, -2):` 时，i 依次取到的值是？",
+      "options": ["10, 8, 6, 4, 2", "10, 8, 6, 4, 2, 0", "0, 2, 4, 6, 8, 10", "10, 9, 8, ..., 1"],
+      "answer": 0,
+      "explain": "起始 10、步长 -2、不含终点 0，依次是 10、8、6、4、2。0 是终点本身，不包含。",
+      "level": 2
+    },
+  {
+      "id": "q-ctl-015",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nfor i in range(3):\n    if i == 1:\n        continue\nelse:\n    print(\"ok\")\n```",
+      "options": ["ok", "什么都不输出", "报错", "输出 1"],
+      "answer": 0,
+      "explain": "continue 只跳过本次循环的剩余语句，不影响循环是否正常结束；else 会执行并打印 ok。只有 break 才会让 else 不执行。",
+      "level": 3
+    },
+  {
+      "id": "q-ctl-016",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nfor ch in \"ab\":\n    for ch2 in \"12\":\n        print(ch + ch2, end=\" \")\n```",
+      "options": ["a1 a2 b1 b2 ", "ab12 ", "a1 b2 ", "a2 a1 b2 b1 "],
+      "answer": 0,
+      "explain": "外层遍历 a、b，内层每次遍历 1、2。第一次外层 a 配 1、2 得 a1 a2；第二次外层 b 配 1、2 得 b1 b2，拼起来是 a1 a2 b1 b2。",
+      "level": 2
+    },
+  {
+      "id": "q-ctl-017",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nx = 5\nif x % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")\n```",
+      "options": ["even", "odd", "5", "什么都不输出"],
+      "answer": 1,
+      "explain": "5 % 2 = 1，不满足 == 0，走 else 分支打印 odd。",
+      "level": 1
+    },
+  {
+      "id": "q-ctl-018",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\ntry:\n    print(int(\"abc\"))\nexcept ValueError:\n    print(\"bad\")\n```",
+      "options": ["bad", "abc", "0", "程序崩溃退出"],
+      "answer": 0,
+      "explain": "int(\"abc\") 抛出 ValueError，被 except ValueError 捕获并打印 bad。如果没有 except，程序才会崩溃。",
+      "level": 1
+    },
+  {
+      "id": "q-ctl-019",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\ntry:\n    print(1 / 0)\nexcept ArithmeticError:\n    print(\"err\")\n```",
+      "options": ["err", "0", "1", "程序崩溃退出"],
+      "answer": 0,
+      "explain": "除零抛出 ZeroDivisionError，它是 ArithmeticError 的子类，被 except ArithmeticError 捕获，打印 err。",
+      "level": 3
+    },
+  {
+      "id": "q-ctl-020",
+      "module": "py-control",
+      "stem": "下面代码输出的两行是什么？\n\n```python\ntry:\n    raise ValueError(\"x\")\nexcept Exception:\n    print(\"E\")\nfinally:\n    print(\"F\")\n```",
+      "options": ["E\nF", "E E", "F F", "什么都不输出"],
+      "answer": 0,
+      "explain": "ValueError 是 Exception 的子类，被捕获打印 E；finally 无论是否异常都会执行，再打印 F。所以是两行 E、F。",
+      "level": 2
+    },
+  {
+      "id": "q-ctl-021",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nfor i in range(5):\n    if i % 2:\n        continue\n    print(i, end=\" \")\n```",
+      "options": ["0 2 4 ", "1 3 ", "0 1 2 3 4 ", "0 "],
+      "answer": 0,
+      "explain": "i % 2 为 1（真）时 continue 跳过打印，只打印偶数 0、2、4。",
+      "level": 2
+    },
+  {
+      "id": "q-ctl-022",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nif 0:\n    print(\"A\")\nelse:\n    print(\"B\")\n```",
+      "options": ["A", "B", "0", "什么都不输出"],
+      "answer": 1,
+      "explain": "数字 0 是假值，条件不成立走 else，打印 B。Python 里空字符串、空列表、0、None 都是假值。",
+      "level": 1
+    },
+  {
+      "id": "q-ctl-023",
+      "module": "py-control",
+      "stem": "下面代码的输出是？\n\n```python\nn = 6\nwhile n % 2 == 0 and n > 2:\n    n //= 2\nprint(n)\n```",
+      "options": ["3", "1", "2", "6"],
+      "answer": 0,
+      "explain": "n = 6 满足两个条件，n //= 2 得 3；此时 n 是奇数，第一个条件不成立，循环结束，输出 3。",
+      "level": 2
+    },
+  {
+      "id": "q-ctl-024",
+      "module": "py-control",
+      "stem": "下面代码最后输出的是哪个数字？\n\n```python\ni = 0\nwhile True:\n    i += 1\n    if i >= 3:\n        break\nprint(i)\n```",
+      "options": ["3", "2", "4", "无限循环"],
+      "answer": 0,
+      "explain": "while True 必须靠 break 退出。i 依次变成 1、2、3，第三次时 i >= 3 成立，break 退出，共循环 3 次，最后输出 3。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-005",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(*args):\n    return len(args)\n\nprint(f(1, 2, 3))\n```",
+      "options": ["3", "1", "2", "报错 TypeError"],
+      "answer": 0,
+      "explain": "*args 把任意个位置参数打包成元组，len(args) 就是参数个数 3。形参名 args 不限定，但 * 必须在名字前面。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-006",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(a, b=3, *, c=4):\n    return a + b + c\n\nprint(f(1), f(1, 2))\n```",
+      "options": ["8 7", "5 3", "8 3", "报错 TypeError"],
+      "answer": 0,
+      "explain": "* 之后的 c 是仅关键字参数，只能用 c= 的形式传。f(1) 得 1+3+4 = 8；f(1, 2) 得 1+2+4 = 7。",
+      "level": 3
+    },
+  {
+      "id": "q-fun-007",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\nx = 1\ndef f():\n    global x\n    x = x + 1\nf()\nprint(x)\n```",
+      "options": ["1", "2", "0", "报错 UnboundLocalError"],
+      "answer": 1,
+      "explain": "函数内用 global 声明 x 后，x = x + 1 修改的是全局变量，从 1 变成 2，函数外读到 2。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-008",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f():\n    return\nprint(f())\n```",
+      "options": ["None", "0", "空行", "报错 TypeError"],
+      "answer": 0,
+      "explain": "没有 return 或者 return 后面什么都不跟时，函数返回 None；print(None) 输出字符串 None。",
+      "level": 1
+    },
+  {
+      "id": "q-fun-009",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(a, b):\n    return a - b\nprint(f(b=5, a=8))\n```",
+      "options": ["3", "-3", "13", "报错 TypeError"],
+      "answer": 0,
+      "explain": "用关键字参数传值时，实参按名字对应形参，与书写顺序无关。f(b=5, a=8) 等价于 f(8, 5)，得 3。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-010",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\nf = lambda x, y: x * y\nprint(f(3, 4))\n```",
+      "options": ["7", "12", "34", "报错 SyntaxError"],
+      "answer": 1,
+      "explain": "lambda 是匿名函数，冒号后是返回值表达式。x * y = 3 * 4 = 12。lambda 不能写 return 语句。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-011",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(a, b=2, c=3):\n    return a + b + c\nprint(f(1, c=5))\n```",
+      "options": ["8", "6", "9", "报错 TypeError"],
+      "answer": 0,
+      "explain": "a 按位置得 1，b 用默认值 2，c 用关键字得 5，总和 1 + 2 + 5 = 8。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-012",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef outer():\n    x = 10\n    def inner():\n        return x + 1\n    return inner()\nprint(outer())\n```",
+      "options": ["11", "10", "1", "报错 NameError"],
+      "answer": 0,
+      "explain": "inner 在定义它的外层函数 outer 内部，能读取外层的局部变量 x（闭包），返回 10 + 1 = 11。",
+      "level": 3
+    },
+  {
+      "id": "q-fun-013",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)\nprint(f(3))\n```",
+      "options": ["6", "3", "9", "报错 RecursionError"],
+      "answer": 0,
+      "explain": "f(3) = 3 × f(2) = 3 × 2 × f(1) = 3 × 2 × 1 = 6，这是阶乘的递归写法。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-014",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(a):\n    a.append(4)\n\nlst = [1, 2]\nf(lst)\nprint(lst)\n```",
+      "options": ["[1, 2]", "[1, 2, 4]", "[4]", "报错 TypeError"],
+      "answer": 1,
+      "explain": "列表作为实参传入函数时传的是对象引用，函数内 append 会直接修改原列表，所以 lst 变成 [1, 2, 4]。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-015",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(n):\n    n = n + 1\n\nx = 5\nf(x)\nprint(x)\n```",
+      "options": ["6", "5", "1", "报错 UnboundLocalError"],
+      "answer": 1,
+      "explain": "函数内对 n 重新赋值只是让局部名 n 指向新整数，不会影响外面的 x。整数不可变，所以 x 仍是 5。",
+      "level": 3
+    },
+  {
+      "id": "q-fun-016",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(a, b=[]):\n    b.append(a)\n    return b\nprint(f(1), f(2))\n```",
+      "options": ["[1] [2]", "[1] [1, 2]", "[1, 2] [1, 2]", "[1, 2] [3]"],
+      "answer": 2,
+      "explain": "默认参数只在函数定义时求值一次，两次调用共用同一个列表对象，最后列表是 [1, 2]，两个返回值都是它。这是可变默认参数陷阱，正确写法是 b=None 再在函数内新建列表。",
+      "level": 3
+    },
+  {
+      "id": "q-fun-017",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(a, b=1, c=2):\n    return a + b + c\nprint(f(3, 4))\n```",
+      "options": ["9", "7", "8", "报错 TypeError"],
+      "answer": 0,
+      "explain": "a=3、b=4 按位置传入，c 用默认值 2，总和 3 + 4 + 2 = 9。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-018",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(x):\n    return x * 2\nprint(f(2) + f(3))\n```",
+      "options": ["10", "6", "5", "12"],
+      "answer": 0,
+      "explain": "f(2) 得 4，f(3) 得 6，相加得 10。函数调用结果可以直接参与运算。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-019",
+      "module": "py-func",
+      "stem": "下面代码输出的内容是什么？\n\n```python\ndef f():\n    print(\"in\")\n    return 1\nprint(f())\n```",
+      "options": ["in\n1", "1", "in", "报错"],
+      "answer": 0,
+      "explain": "函数里先执行 print(\"in\") 输出 in，再返回 1；外层 print 再输出 1，所以是两行 in 和 1。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-020",
+      "module": "py-func",
+      "stem": "下面说法正确的是？",
+      "options": ["函数必须有返回值", "函数可以没有 return，此时返回 None", "函数名可以和关键字同名", "lambda 里可以写多条语句"],
+      "answer": 1,
+      "explain": "没有 return 的函数返回 None；函数名不能是关键字；lambda 只能写一个表达式，不能写多条语句；函数可以没有返回值。",
+      "level": 1
+    },
+  {
+      "id": "q-fun-021",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\nx = 10\ndef f():\n    return x\nprint(f())\n```",
+      "options": ["10", "0", "报错 NameError", "None"],
+      "answer": 0,
+      "explain": "函数内没有给 x 赋值，Python 会去读全局作用域的 x，得到 10。只有函数内给 x 赋值（且没声明 global）才会变成局部变量。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-022",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(a, /, b):\n    return a + b\nprint(f(1, 2))\n```",
+      "options": ["3", "2", "1", "报错 TypeError"],
+      "answer": 0,
+      "explain": "/ 之前的 a 是仅位置参数，但按位置正常传参不受影响，f(1, 2) 得 3。注意只有「用 a= 关键字给仅位置参数传值」才会报错。",
+      "level": 3
+    },
+  {
+      "id": "q-fun-023",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(n):\n    return n if n > 0 else 0\nprint(f(-3), f(4))\n```",
+      "options": ["0 4", "-3 4", "0 0", "4 0"],
+      "answer": 0,
+      "explain": "条件表达式「a if 条件 else b」：n > 0 时返回 n，否则返回 0。f(-3) 得 0，f(4) 得 4。",
+      "level": 2
+    },
+  {
+      "id": "q-fun-024",
+      "module": "py-func",
+      "stem": "下面代码的输出是？\n\n```python\ndef f(a, b=2, c=3):\n    return a, b, c\nprint(f(1))\n```",
+      "options": ["(1, 2, 3)", "[1, 2, 3]", "1 2 3", "报错 TypeError"],
+      "answer": 0,
+      "explain": "return a, b, c 返回一个元组，print 直接输出元组的默认形式 (1, 2, 3)。列表才会用方括号。",
+      "level": 2
+    },
+  {
+      "id": "q-com-005",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nlst = [1, 2, 3]\nlst.append([4, 5])\nprint(len(lst))\n```",
+      "options": ["5", "4", "3", "2"],
+      "answer": 1,
+      "explain": "append 把整个对象 [4, 5] 当作一个元素加进去，列表变成 [1, 2, 3, [4, 5]]，长度是 4。想展平要用 extend。",
+      "level": 2
+    },
+  {
+      "id": "q-com-006",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nlst = [1, 2]\nlst.extend([3, 4])\nprint(lst)\n```",
+      "options": ["[1, 2, [3, 4]]", "[1, 2, 3, 4]", "[1, 2]", "[3, 4, 1, 2]"],
+      "answer": 1,
+      "explain": "extend 把可迭代对象的每个元素逐个追加，得到 [1, 2, 3, 4]。append 才会把整个列表当一个元素。",
+      "level": 2
+    },
+  {
+      "id": "q-com-007",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nlst = [5, 2, 9]\nprint(sorted(lst), lst)\n```",
+      "options": ["[2, 5, 9] [5, 2, 9]", "[5, 2, 9] [2, 5, 9]", "[2, 5, 9] [2, 5, 9]", "报错"],
+      "answer": 0,
+      "explain": "sorted() 返回新列表，不改原列表；lst.sort() 才原地修改。所以打印新排好的 [2, 5, 9]，lst 仍是 [5, 2, 9]。",
+      "level": 2
+    },
+  {
+      "id": "q-com-008",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nd = {\"a\": 1, \"b\": 2}\nprint(sum(d.values()))\n```",
+      "options": ["3", "ab", "[1, 2]", "报错 TypeError"],
+      "answer": 0,
+      "explain": "d.values() 是字典所有值 1、2，sum 求和得 3。sum 不能直接加字典的键（字符串），但能加 values()。",
+      "level": 2
+    },
+  {
+      "id": "q-com-009",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nprint(list(dict(a=1, b=2).keys()))\n```",
+      "options": ["['a', 'b']", "[1, 2]", "('a', 'b')", "{'a', 'b'}"],
+      "answer": 0,
+      "explain": "dict(a=1, b=2) 用关键字参数造字典，keys() 返回键视图，用 list 包起来得到列表 ['a', 'b']。取值的 values() 才是 [1, 2]。",
+      "level": 2
+    },
+  {
+      "id": "q-com-010",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nd = {\"a\": 1}\nd.update({\"a\": 2, \"b\": 3})\nprint(d)\n```",
+      "options": ["{'a': 1, 'b': 3}", "{'a': 2, 'b': 3}", "{'a': 1}", "{'b': 3}"],
+      "answer": 1,
+      "explain": "update 把新字典合并进来，已有键 a 被覆盖成 2，新键 b 加入，结果是 {'a': 2, 'b': 3}。",
+      "level": 2
+    },
+  {
+      "id": "q-com-011",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nprint(list({\"a\": 1, \"b\": 2}))\n```",
+      "options": ["['a', 'b']", "[1, 2]", "[('a', 1), ('b', 2)]", "报错 TypeError"],
+      "answer": 0,
+      "explain": "直接遍历字典（或 list(字典)）得到的是键，不是值也不是键值对。要键值对用 list(d.items())。",
+      "level": 3
+    },
+  {
+      "id": "q-com-012",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\ns = {1, 2, 2, 3}\nprint(len(s))\n```",
+      "options": ["4", "3", "2", "报错"],
+      "answer": 1,
+      "explain": "集合自动去重，{1, 2, 2, 3} 实际是 {1, 2, 3}，长度为 3。这是集合和列表的关键区别。",
+      "level": 2
+    },
+  {
+      "id": "q-com-013",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nprint(list(set([1, 2, 2, 3])))\n```",
+      "options": ["[1, 2, 3]", "[1, 2, 2, 3]", "[1, 2]", "[3, 2, 1]"],
+      "answer": 0,
+      "explain": "set 去掉重复的 2，再用 list 转回列表，得到 [1, 2, 3]。注意 set 不保证顺序，但在 CPython 里小整数集合通常按插入顺序显示。",
+      "level": 2
+    },
+  {
+      "id": "q-com-014",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nlst = [1, 2, 3, 4]\nprint(lst[1:3])\n```",
+      "options": ["[1, 2]", "[2, 3]", "[2, 3, 4]", "[1, 2, 3]"],
+      "answer": 1,
+      "explain": "列表切片含头不含尾：下标 1、2 的元素是 2、3，得到 [2, 3]。",
+      "level": 1
+    },
+  {
+      "id": "q-com-015",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nlst = [1, 2, 3]\nlst[0], lst[2] = lst[2], lst[0]\nprint(lst)\n```",
+      "options": ["[1, 2, 3]", "[3, 2, 1]", "[2, 1, 3]", "报错"],
+      "answer": 1,
+      "explain": "右边先求值成 (3, 1)，再依次赋给 lst[0] 和 lst[2]，列表变成 [3, 2, 1]。这是列表元素交换的惯用写法。",
+      "level": 2
+    },
+  {
+      "id": "q-com-016",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nprint([i * i for i in range(4)])\n```",
+      "options": ["[0, 1, 4, 9]", "[1, 4, 9]", "[0, 1, 2, 3]", "[1, 4, 9, 16]"],
+      "answer": 0,
+      "explain": "range(4) 是 0~3，平方依次是 0、1、4、9。列表推导把每个结果收集进列表。",
+      "level": 2
+    },
+  {
+      "id": "q-com-017",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nd = {x: x * 2 for x in range(3)}\nprint(d)\n```",
+      "options": ["{0: 0, 1: 2, 2: 4}", "{0: 0, 1: 1, 2: 2}", "{0: 0, 1: 2}", "[0, 2, 4]"],
+      "answer": 0,
+      "explain": "字典推导式为每个 x 生成键值对 x: x * 2，得到 {0: 0, 1: 2, 2: 4}。用花括号且含冒号才是字典。",
+      "level": 3
+    },
+  {
+      "id": "q-com-018",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nlst = [1, 2, 3]\nprint(lst * 2)\n```",
+      "options": ["[2, 4, 6]", "[1, 2, 3, 1, 2, 3]", "[1, 2, 3, 2]", "报错 TypeError"],
+      "answer": 1,
+      "explain": "列表乘整数是重复，不是逐元素乘。lst * 2 得到 [1, 2, 3, 1, 2, 3]。逐元素乘要用列表推导。",
+      "level": 2
+    },
+  {
+      "id": "q-com-019",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nt = (1, 2, 3)\nprint(t[0], t[-1])\n```",
+      "options": ["1 3", "3 1", "1 2", "报错 TypeError"],
+      "answer": 0,
+      "explain": "元组支持下标访问，t[0] 是 1，t[-1] 是最后一个元素 3。元组不可变是指不能赋值修改（t[0]=5 才报 TypeError），读取完全没问题。",
+      "level": 2
+    },
+  {
+      "id": "q-com-020",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nprint(\"a,b,c\".split(\",\", 1))\n```",
+      "options": ["['a', 'b,c']", "['a', 'b', 'c']", "['a,b,c']", "['a', 'b', 'c', '']"],
+      "answer": 0,
+      "explain": "split 的第二个参数是最大拆分次数，1 表示只切一次，得到 ['a', 'b,c']。",
+      "level": 3
+    },
+  {
+      "id": "q-com-021",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nlst = [3, 1, 2]\nprint(max(lst) - min(lst))\n```",
+      "options": ["2", "1", "3", "0"],
+      "answer": 0,
+      "explain": "max 是 3，min 是 1，差为 2。max/min 对列表直接找最大值最小值，不需要自己循环。",
+      "level": 1
+    },
+  {
+      "id": "q-com-022",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nlst = [1, 2, 2, 3]\nprint(lst.count(2), lst.index(2))\n```",
+      "options": ["2 1", "1 1", "2 2", "1 2"],
+      "answer": 0,
+      "explain": "count(2) 统计出现次数得 2；index(2) 返回第一次出现的下标 1。",
+      "level": 2
+    },
+  {
+      "id": "q-com-023",
+      "module": "py-composite",
+      "stem": "下面代码的输出是？\n\n```python\nlst = [1, 2]\nlst.insert(0, 0)\nprint(lst)\n```",
+      "options": ["[0, 1, 2]", "[1, 2, 0]", "[1, 0, 2]", "[0, 1, 2, 0]"],
+      "answer": 0,
+      "explain": "insert(位置, 值) 把 0 插到下标 0 处，原元素依次后移，得到 [0, 1, 2]。",
+      "level": 2
+    },
+  {
+      "id": "q-file-005",
+      "module": "py-file",
+      "stem": "用 `open(\"f.txt\")` 不指定模式时，默认的打开方式是？",
+      "options": ["读模式 \"r\"", "写模式 \"w\"", "追加模式 \"a\"", "二进制读模式 \"rb\""],
+      "answer": 0,
+      "explain": "open 默认模式是 \"r\"（只读文本）。文件不存在时会抛 FileNotFoundError。写要用 \"w\"，追加用 \"a\"，二进制要加 b。",
+      "level": 1
+    },
+  {
+      "id": "q-file-006",
+      "module": "py-file",
+      "stem": "需要以二进制方式读取文件时，应使用的模式是？",
+      "options": ["\"r\"", "\"rb\"", "\"w\"", "\"rb+\" 以外的都行"],
+      "answer": 1,
+      "explain": "\"rb\" 是二进制只读，读出的内容是 bytes。文本模式 \"r\" 读出的才是 str；\"rb+\" 是二进制读写模式，不叫「以外的都行」。",
+      "level": 1
+    },
+  {
+      "id": "q-file-007",
+      "module": "py-file",
+      "stem": "`f.readline()` 的作用是？",
+      "options": ["读取整个文件", "读取一行，返回字符串", "读取所有行并返回列表", "写入一行"],
+      "answer": 1,
+      "explain": "readline() 每次读一行并返回字符串（含行尾换行符）；read() 读整个文件；readlines() 返回行的列表；write() 才是写。",
+      "level": 2
+    },
+  {
+      "id": "q-file-008",
+      "module": "py-file",
+      "stem": "`f.readlines()` 返回的类型是？",
+      "options": ["字符串", "列表（每个元素是一行）", "元组", "生成器对象"],
+      "answer": 1,
+      "explain": "readlines() 返回列表，每个元素是一行文本，且保留行尾换行符。文件对象本身可以直接 for 遍历，那才是逐行迭代而不一次性返回列表。",
+      "level": 2
+    },
+  {
+      "id": "q-file-009",
+      "module": "py-file",
+      "stem": "`with open(\"f.txt\") as f:` 这种写法的好处是？",
+      "options": ["可以省略文件模式", "退出 with 块时自动关闭文件", "运行速度更快", "可以同时读写"],
+      "answer": 1,
+      "explain": "with 语句在离开代码块时自动调用 close()，即使中途发生异常也会关闭，避免忘记关闭造成资源泄漏。是否可读写仍由模式决定。",
+      "level": 2
+    },
+  {
+      "id": "q-file-010",
+      "module": "py-file",
+      "stem": "\"a\" 模式打开一个已存在的文件后写入，结果是？",
+      "options": ["原内容被清空，只保留新内容", "新内容追加到原内容末尾", "报错文件已存在", "新内容插到文件开头"],
+      "answer": 1,
+      "explain": "\"a\" 是追加模式，写在已有内容之后；文件不存在则新建。清空原内容的是 \"w\" 模式。",
+      "level": 2
+    },
+  {
+      "id": "q-file-011",
+      "module": "py-file",
+      "stem": "下面代码输出什么？\n\n```python\nwith open(\"t.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"hello\\nworld\")\nwith open(\"t.txt\", encoding=\"utf-8\") as f:\n    print(len(f.read().splitlines()))\n```",
+      "options": ["1", "2", "3", "11"],
+      "answer": 1,
+      "explain": "内容是两行 hello 和 world，splitlines() 得到 ['hello', 'world']，长度 2。直接 len(f.read()) 才会数到 11 个字符。",
+      "level": 2
+    },
+  {
+      "id": "q-file-012",
+      "module": "py-file",
+      "stem": "`csv` 模块中，读取 CSV 文件最常用的对象是？",
+      "options": ["csv.CsvReader", "csv.reader", "csv.loads", "csv.read"],
+      "answer": 1,
+      "explain": "csv.reader(f) 返回逐行迭代器，每行是一个字段列表。csv.loads 不存在（那是 json 的写法）；csv 没有 CsvReader 这个类。",
+      "level": 2
+    },
+  {
+      "id": "q-file-013",
+      "module": "py-file",
+      "stem": "`json.loads(s)` 的作用是？",
+      "options": ["把 Python 对象转成 JSON 字符串", "把 JSON 字符串解析成 Python 对象", "把字典写进文件", "读取整个文件"],
+      "answer": 1,
+      "explain": "loads 的 s 指 string：把 JSON 文本解析成 Python 对象。dumps 才是反向（对象 → 字符串）；load/dump 用于文件。",
+      "level": 2
+    },
+  {
+      "id": "q-file-014",
+      "module": "py-file",
+      "stem": "`json.load(f)` 与 `json.loads(s)` 的区别是？",
+      "options": ["load 读文件对象，loads 读字符串", "load 读字符串，loads 读文件对象", "两者完全等价", "load 只能读列表"],
+      "answer": 0,
+      "explain": "带 s 的 loads/dumps 处理字符串，不带的 load/dump 处理文件对象。这是 json 模块四个常用函数的基本分工。",
+      "level": 2
+    },
+  {
+      "id": "q-file-015",
+      "module": "py-file",
+      "stem": "下面代码输出什么？\n\n```python\nimport json\nprint(json.dumps({\"a\": 1}))\n```",
+      "options": ["{'a': 1}", "{\"a\": 1}", "{\"a\": 1} 的字节串", "报错 TypeError"],
+      "answer": 1,
+      "explain": "json.dumps 输出标准 JSON 文本，键必须用双引号，得到字符串 {\"a\": 1}。Python 字典的 repr 用单引号，那是 {'a': 1}。",
+      "level": 2
+    },
+  {
+      "id": "q-file-016",
+      "module": "py-file",
+      "stem": "读取文件时如果文件不存在，会抛出什么异常？",
+      "options": ["ValueError", "FileNotFoundError", "IndexError", "KeyError"],
+      "answer": 1,
+      "explain": "文件不存在抛 FileNotFoundError（属于 OSError 的子类）。访问不存在的序列下标才是 IndexError，访问不存在的字典键是 KeyError。",
+      "level": 2
+    },
+  {
+      "id": "q-file-017",
+      "module": "py-file",
+      "stem": "用 for 循环直接遍历文件对象 `for line in f:`，每次得到的是？",
+      "options": ["一行字符串，含行尾换行符", "一行的下标", "所有行组成的列表", "文件句柄"],
+      "answer": 0,
+      "explain": "文件对象可迭代，每次迭代返回一行文本，带行尾换行符。这和 readlines() 的区别是它不一次性读入内存。",
+      "level": 2
+    },
+  {
+      "id": "q-file-018",
+      "module": "py-file",
+      "stem": "用 \"w\" 模式打开文件后连续执行 `f.write(\"a\")` 和 `f.write(\"b\")`，文件内容是？",
+      "options": ["ab", "a\nb", "a b", "只有 a"],
+      "answer": 0,
+      "explain": "write 不会自动加换行，两次 write 直接拼在一起，文件内容是 ab。想要换行必须在字符串里写 \n。",
+      "level": 2
+    },
+  {
+      "id": "q-file-019",
+      "module": "py-file",
+      "stem": "`f.close()` 之后再对文件对象做读操作，会发生什么？",
+      "options": ["照常读取", "抛 ValueError（I/O operation on closed file）", "返回空字符串", "自动重新打开"],
+      "answer": 1,
+      "explain": "文件关闭后再读写会抛 ValueError。所以推荐用 with 自动管理，或在确认读完后才 close。",
+      "level": 3
+    },
+  {
+      "id": "q-file-020",
+      "module": "py-file",
+      "stem": "`open(\"f.txt\", \"w\", encoding=\"utf-8\")` 中的 encoding 参数作用是？",
+      "options": ["指定换行符", "指定文本的字符编码", "指定文件路径", "指定缓冲区大小"],
+      "answer": 1,
+      "explain": "encoding 指定读写文本时使用的字符编码，中文文本应显式写 utf-8，避免在不同平台上出现乱码。换行符参数是 newline。",
+      "level": 1
+    },
+  {
+      "id": "q-file-021",
+      "module": "py-file",
+      "stem": "`csv.reader` 读到的每一行，类型是？",
+      "options": ["字符串", "列表（每个字段是字符串）", "字典", "元组"],
+      "answer": 1,
+      "explain": "csv.reader 每行返回字段组成的列表，字段默认都是字符串（数字不会自动转成 int）。csv.DictReader 才按表头返回字典。",
+      "level": 2
+    },
+  {
+      "id": "q-file-022",
+      "module": "py-file",
+      "stem": "下面代码输出什么？\n\n```python\nimport json\nobj = json.loads(\"[1, 2]\")\nprint(type(obj).__name__, len(obj))\n```",
+      "options": ["list 2", "str 1", "dict 1", "报错 ValueError"],
+      "answer": 0,
+      "explain": "JSON 的 [1, 2] 解析成 Python 列表 [1, 2]，类型是 list，长度 2。JSON 的数组对应 Python 列表，对象对应字典。",
+      "level": 2
+    },
+  {
+      "id": "q-file-023",
+      "module": "py-file",
+      "stem": "需要以「只读」方式打开文件同时指定 UTF-8 编码，正确写法是？",
+      "options": [
+        "open(\"f.txt\", \"w\", encoding=\"utf-8\")",
+        "open(\"f.txt\", \"r\", encoding=\"utf-8\")",
+        "open(\"f.txt\", encoding=\"utf-8\", \"r\")",
+        "open(\"f.txt\", \"utf-8\")"
+      ],
+      "answer": 1,
+      "explain": "open 的第二个参数是模式，encoding 是关键字参数，所以 open(\"f.txt\", \"r\", encoding=\"utf-8\") 正确；把模式写成关键字位置的写法（第三个选项）语法不合法。",
+      "level": 2
+    },
+  {
+      "id": "q-file-024",
+      "module": "py-file",
+      "stem": "用 `csv.reader` 读取内容为 `1,2,3` 的一行后，得到的是什么？",
+      "options": ["['1', '2', '3'] 的列表", "[1, 2, 3] 的整数列表", "字符串 '1,2,3'", "元组 ('1', '2', '3')"],
+      "answer": 0,
+      "explain": "csv 按逗号拆分，每行返回字符串字段组成的列表 ['1', '2', '3']。字段不会自动转成数字，也不返回元组。",
+      "level": 3
+    },
+  {
+      "id": "q-des-005",
+      "module": "py-design",
+      "stem": "`import math` 之后，调用求根号函数应写成？",
+      "options": ["sqrt(9)", "math.sqrt(9)", "math(9).sqrt()", "import.sqrt(9)"],
+      "answer": 1,
+      "explain": "import 模块名 之后要加模块名前缀调用，写成 math.sqrt(9)。只有 from math import sqrt 才能直接写 sqrt(9)。",
+      "level": 1
+    },
+  {
+      "id": "q-des-006",
+      "module": "py-design",
+      "stem": "下面代码输出什么？\n\n```python\nimport random\nrandom.seed(1)\nprint(random.randint(1, 1))\n```",
+      "options": ["1", "0", "随机数", "报错 ValueError"],
+      "answer": 0,
+      "explain": "randint(1, 1) 区间里只有一个整数，返回 1。seed 固定了随机序列，但此处结果本来就确定。注意 randint 两端都包含。",
+      "level": 2
+    },
+  {
+      "id": "q-des-007",
+      "module": "py-design",
+      "stem": "`random.random()` 返回值的范围是？",
+      "options": ["[0, 1) 的浮点数", "0 或 1", "任意整数", "(0, 1) 的浮点数"],
+      "answer": 0,
+      "explain": "random.random() 返回 0.0 到小于 1.0 的浮点数（左闭右开），可能取到 0.0 但取不到 1.0。要 [a, b) 区间用 uniform。",
+      "level": 2
+    },
+  {
+      "id": "q-des-008",
+      "module": "py-design",
+      "stem": "`random.choice([10, 20, 30])` 的返回值可能是？",
+      "options": ["10、20 或 30 之一", "0~30 的任意整数", "列表本身", "报错 TypeError"],
+      "answer": 0,
+      "explain": "choice 从序列里随机挑一个元素，结果只会是 10、20、30 之一。它不会「插值」，也不会返回整个列表。",
+      "level": 2
+    },
+  {
+      "id": "q-des-009",
+      "module": "py-design",
+      "stem": "`time.sleep(2)` 的作用是？",
+      "options": ["让程序暂停约 2 秒", "把系统时间设为 2 点", "计时 2 秒后输出", "报错，sleep 属于 datetime"],
+      "answer": 0,
+      "explain": "time.sleep(秒数) 让当前线程暂停约指定秒数。它是 time 模块的函数，不是计时器返回值。",
+      "level": 1
+    },
+  {
+      "id": "q-des-010",
+      "module": "py-design",
+      "stem": "`time.time()` 返回的是？",
+      "options": ["当前日期字符串", "从纪元（1970-01-01 UTC）到现在的秒数（浮点数）", "当前小时", "系统启动到现在的秒数"],
+      "answer": 1,
+      "explain": "time.time() 返回 Unix 时间戳，即从 1970-01-01 UTC 起算的秒数（float）。要格式化日期用 time.strftime 或 datetime。",
+      "level": 2
+    },
+  {
+      "id": "q-des-011",
+      "module": "py-design",
+      "stem": "下面代码输出什么？\n\n```python\nimport math\nprint(math.floor(2.7), math.ceil(2.1))\n```",
+      "options": ["3 3", "2 3", "3 2", "2.0 3.0"],
+      "answer": 1,
+      "explain": "floor 向下取整得 2，ceil 向上取整得 3。两者都返回整数。注意 round 和它们不同，round 是四舍五入。",
+      "level": 2
+    },
+  {
+      "id": "q-des-012",
+      "module": "py-design",
+      "stem": "`from math import *` 这种写法的结果是？",
+      "options": ["把 math 里所有公开名字导入当前命名空间", "只导入 math 模块名", "报错 SyntaxError", "导入 math 的别名 *"],
+      "answer": 0,
+      "explain": "from 模块 import * 把模块中所有公开名字直接放进当前命名空间，调用不用前缀。缺点是容易和已有名字冲突，实际开发不推荐。",
+      "level": 2
+    },
+  {
+      "id": "q-des-013",
+      "module": "py-design",
+      "stem": "`math.sqrt(-1)` 会发生什么？",
+      "options": ["返回 -1", "抛 ValueError（math domain error）", "返回 0", "返回复数 1j"],
+      "answer": 1,
+      "explain": "math.sqrt 只接受非负数，负数会抛出 ValueError。要算负数开方需用复数（complex 类型或 cmath 模块）。",
+      "level": 2
+    },
+  {
+      "id": "q-des-014",
+      "module": "py-design",
+      "stem": "查看某个模块里有哪些名字，可以用？",
+      "options": ["print(模块)", "dir(模块)", "len(模块)", "type(模块)"],
+      "answer": 1,
+      "explain": "dir(模块) 返回该模块的名字列表。print 只打印对象信息，type 返回类型，len 对模块无效。",
+      "level": 1
+    },
+  {
+      "id": "q-des-015",
+      "module": "py-design",
+      "stem": "如果要用 `turtle` 画一个正方形，正确的导入方式是？",
+      "options": ["import turtle", "from turtle import draw", "import turtle.draw", "open(turtle)"],
+      "answer": 0,
+      "explain": "turtle 是标准库模块，import turtle 后调用 turtle.forward 等方法。它没有 draw 这个函数，也不存在从模块里 import 子函数的写法。",
+      "level": 1
+    },
+  {
+      "id": "q-des-016",
+      "module": "py-design",
+      "stem": "`random.uniform(1, 5)` 返回的是？",
+      "options": ["1~5 之间的浮点数", "1 或 5", "1~5 之间的整数", "a+b 的值"],
+      "answer": 0,
+      "explain": "uniform(a, b) 返回 [a, b] 区间内的浮点数（可能恰好是端点）。要整数用 randint，要半开区间浮点用 random()。",
+      "level": 2
+    },
+  {
+      "id": "q-des-017",
+      "module": "py-design",
+      "stem": "下面代码输出什么？\n\n```python\nimport math\nprint(math.pi > 3)\n```",
+      "options": ["True", "False", "3.14", "报错 AttributeError"],
+      "answer": 0,
+      "explain": "math.pi 约等于 3.14159，大于 3，所以输出 True。它是常量，不是函数，不用加括号调用。",
+      "level": 1
+    },
+  {
+      "id": "q-des-018",
+      "module": "py-design",
+      "stem": "`pip` 安装的包会被装到当前 Python 环境的哪里？",
+      "options": ["当前解释器对应的 site-packages 目录", "系统临时目录", "项目所在目录", "随便放"],
+      "answer": 0,
+      "explain": "pip 安装的包放在该解释器的 site-packages 里，不区分项目。虚拟环境的价值就是给不同项目隔离出独立的 site-packages。",
+      "level": 2
+    },
+  {
+      "id": "q-des-019",
+      "module": "py-design",
+      "stem": "`time.strftime(\"%Y-%m-%d\")` 的返回值格式是？",
+      "options": ["形如 2026-01-01 的字符串", "秒数", "日期对象", "报错，需要两个参数"],
+      "answer": 0,
+      "explain": "strftime 把当前时间按格式串转成字符串。%Y 四位年、%m 月、%d 日，返回形如 \"2026-01-01\" 的字符串。它默认不带参数也能用当前时间。",
+      "level": 2
+    },
+  {
+      "id": "q-des-020",
+      "module": "py-design",
+      "stem": "下面代码输出什么？\n\n```python\nimport random\nrandom.seed(0)\nx = random.randint(1, 3)\nprint(1 <= x <= 3)\n```",
+      "options": ["True", "False", "1 或 True 之一", "报错"],
+      "answer": 0,
+      "explain": "randint(1, 3) 的结果一定在 1 到 3 之间，链式比较 1 <= x <= 3 为 True。无论种子是什么都成立。",
+      "level": 2
+    },
+  {
+      "id": "q-des-021",
+      "module": "py-design",
+      "stem": "使用第三方库前，除了安装，还需要？",
+      "options": ["在代码里 import 它", "把它复制到项目目录", "把 Python 换成它的版本", "重启系统"],
+      "answer": 0,
+      "explain": "安装后还需要在代码里 import 才能使用。pip 只负责放到磁盘，import 才把名字加载进当前程序。",
+      "level": 1
+    },
+  {
+      "id": "q-des-022",
+      "module": "py-design",
+      "stem": "下面代码的输出是？\n\n```python\nimport math\nprint(round(math.sqrt(2), 2))\n```",
+      "options": ["1.41", "1.4", "1.42", "2"],
+      "answer": 0,
+      "explain": "sqrt(2) ≈ 1.41421356，round 到 2 位小数得 1.41（第三位是 4，不进位）。1.4 是一位小数。",
+      "level": 2
+    },
+  {
+      "id": "q-des-023",
+      "module": "py-design",
+      "stem": "`import numpy as np` 的作用是？",
+      "options": ["导入 numpy 并给它起别名 np", "导入 numpy 中的 np 函数", "把 numpy 改名为 np 并重装", "报错，import 不支持 as"],
+      "answer": 0,
+      "explain": "import 模块 as 别名 是合法语法，给长模块名起短别名，后续用 np.array 调用。这是社区通用约定。",
+      "level": 1
+    },
+  {
+      "id": "q-des-024",
+      "module": "py-design",
+      "stem": "`random.sample([1, 2, 3], 2)` 的返回值是？",
+      "options": ["长度为 2 的列表，两个元素互不相同", "长度为 3 的列表", "可能包含重复元素", "一个整数"],
+      "answer": 0,
+      "explain": "sample(序列, k) 从序列中随机抽取 k 个**不重复**的元素，返回列表。有放回抽样要用 random.choices。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-005",
+      "module": "py-eco",
+      "stem": "`jieba` 的 `jieba.lcut(\"我爱Python\")` 返回的是？",
+      "options": ["分词结果列表", "一个字符串", "字典", "生成器"],
+      "answer": 0,
+      "explain": "lcut 的 l 表示 list，直接返回分词后的列表。jieba.cut 才返回生成器，需要 list() 包起来或用 for 遍历。",
+      "level": 1
+    },
+  {
+      "id": "q-eco-006",
+      "module": "py-eco",
+      "stem": "`jieba.cut` 与 `jieba.lcut` 的区别是？",
+      "options": ["cut 返回生成器，lcut 返回列表", "cut 返回列表，lcut 返回生成器", "二者完全一样", "cut 只能分英文"],
+      "answer": 0,
+      "explain": "cut 返回可迭代的生成器，逐个产出词；lcut 把结果一次性收集成列表。要反复访问结果时用 lcut 更方便。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-007",
+      "module": "py-eco",
+      "stem": "PyInstaller 打包时的 `-w` 参数表示？",
+      "options": ["打包成单文件", "不显示控制台窗口", "加图标", "指定输出目录"],
+      "answer": 1,
+      "explain": "-w（--windowed）打包成无控制台的窗口程序，常用于 GUI。单文件是 -F，图标是 -i，输出目录是 --distpath。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-008",
+      "module": "py-eco",
+      "stem": "PyInstaller 打包后默认的输出位置是？",
+      "options": ["当前目录的 dist 文件夹", "桌面", "系统盘根目录", "没有固定位置"],
+      "answer": 0,
+      "explain": "默认生成 build/ 和 dist/ 两个目录，可执行文件在 dist/ 下。要改位置用 --distpath 参数。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-009",
+      "module": "py-eco",
+      "stem": "下列哪个库最常用于表格数据的读取、清洗与分析？",
+      "options": ["pandas", "pyinstaller", "jieba", "turtle"],
+      "answer": 0,
+      "explain": "pandas 提供 DataFrame 与 read_csv 等，是表格数据分析的主力库。turtle 是绘图教学模块，jieba 分词，pyinstaller 打包。",
+      "level": 1
+    },
+  {
+      "id": "q-eco-010",
+      "module": "py-eco",
+      "stem": "`numpy` 最核心的能力是？",
+      "options": ["多维数组与数值计算", "中文分词", "网页抓取", "程序打包"],
+      "answer": 0,
+      "explain": "numpy 的核心是 ndarray 多维数组及配套的向量化数值运算，是很多科学计算库的底层依赖。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-011",
+      "module": "py-eco",
+      "stem": "从网络获取网页内容，最常用的第三方库是？",
+      "options": ["requests", "json", "csv", "math"],
+      "answer": 0,
+      "explain": "requests 封装了 HTTP 请求，get 一行就能取网页。json/csv/math 都是标准库且不做网络请求。",
+      "level": 1
+    },
+  {
+      "id": "q-eco-012",
+      "module": "py-eco",
+      "stem": "查看 pip 已安装的第三方库，命令是？",
+      "options": ["pip list", "pip show 全部", "pip install", "pip download"],
+      "answer": 0,
+      "explain": "pip list 列出已安装的包及版本。pip show 后面要跟具体包名，pip install 是安装，pip download 是下载而不安装。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-013",
+      "module": "py-eco",
+      "stem": "`pip install -U 包名` 中的 -U 表示？",
+      "options": ["升级到最新版本", "卸载", "只装用户目录", "静默安装"],
+      "answer": 0,
+      "explain": "-U（--upgrade）把已安装的包升级到最新版本。卸载用 pip uninstall，用户目录是 --user。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-014",
+      "module": "py-eco",
+      "stem": "下列哪个不是 Python 的第三方库？",
+      "options": ["json", "jieba", "requests", "pyinstaller"],
+      "answer": 0,
+      "explain": "json 是标准库，随 Python 一起安装，不需要 pip。jieba、requests、pyinstaller 都要单独安装。",
+      "level": 1
+    },
+  {
+      "id": "q-eco-015",
+      "module": "py-eco",
+      "stem": "`jieba.add_word(\"二级Python\")` 的作用是？",
+      "options": ["把「二级Python」加入词典，保证分词时作为一个整体", "删除这个词", "查询词频", "导出所有词"],
+      "answer": 0,
+      "explain": "add_word 往自定义词典里加词，让分词器把它当成一个完整的词而不是拆开。常用于专业术语场景。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-016",
+      "module": "py-eco",
+      "stem": "第三方库的主要安装来源是？",
+      "options": ["PyPI（Python Package Index）", "GitHub 只能", "操作系统应用商店", "Python 官网下载页"],
+      "answer": 0,
+      "explain": "pip 默认从 PyPI 下载。国内常用清华、阿里等镜像源加速。GitHub 只是源码托管，不是 pip 的默认源。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-017",
+      "module": "py-eco",
+      "stem": "使用 `matplotlib.pyplot` 画折线图后，把图形显示出来的函数是？",
+      "options": ["plt.show()", "plt.savefig()", "plt.figure()", "plt.print()"],
+      "answer": 0,
+      "explain": "plt.show() 把图形显示出来；plt.savefig() 是存成文件；plt.figure() 只是新建画布；plt.print 不存在。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-018",
+      "module": "py-eco",
+      "stem": "PyInstaller 打包后，目标机器上运行还需要装 Python 吗？",
+      "options": ["需要，版本必须一致", "不需要，打包时已带上运行环境", "需要，但版本随意", "只有 Windows 才需要"],
+      "answer": 1,
+      "explain": "PyInstaller 会把解释器和依赖一起打包进可执行文件，目标机器无需另装 Python，这是它受欢迎的原因。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-019",
+      "module": "py-eco",
+      "stem": "`jieba` 默认的分词模式是？",
+      "options": ["精确模式", "全模式", "搜索引擎模式", "逐字模式"],
+      "answer": 0,
+      "explain": "jieba.cut 默认是精确模式，适合文本分析。全模式用 cut_all=True，搜索引擎模式用 jieba.cut_for_search。没有逐字模式。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-020",
+      "module": "py-eco",
+      "stem": "`pandas.read_csv(\"a.csv\")` 的返回值是？",
+      "options": ["DataFrame", "字典", "列表", "字符串"],
+      "answer": 0,
+      "explain": "read_csv 返回 DataFrame，即二维表格对象，可以按列名取列、按条件筛行。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-021",
+      "module": "py-eco",
+      "stem": "想卸载第三方库 `numpy`，正确命令是？",
+      "options": ["pip uninstall numpy", "pip remove numpy", "pip delete numpy", "pip -r numpy"],
+      "answer": 0,
+      "explain": "卸载用 pip uninstall；pip 没有 remove、delete 子命令，-r 是用来读 requirements 文件批量安装的。",
+      "level": 2
+    },
+  {
+      "id": "q-eco-022",
+      "module": "py-eco",
+      "stem": "`turtle` 模块属于？",
+      "options": ["标准库", "第三方库", "需要 pip 安装的绘图库", "C 扩展"],
+      "answer": 0,
+      "explain": "turtle 随 Python 一起安装，是标准库，用来入门学编程和画简单图形。",
+      "level": 1
+    },
+  {
+      "id": "q-eco-023",
+      "module": "py-eco",
+      "stem": "关于「标准库」和「第三方库」，说法正确的是？",
+      "options": ["标准库要 pip 安装，第三方库不用", "标准库随 Python 安装，第三方库需另行获取", "二者没有区别", "第三方库都不能 import"],
+      "answer": 1,
+      "explain": "标准库是 Python 发行版自带的（如 math、json），第三方库需要 pip 等工具安装后才能 import。",
+      "level": 1
+    },
+  {
+      "id": "q-eco-024",
+      "module": "py-eco",
+      "stem": "`PyInstaller` 打包时常用的入口写法是？",
+      "options": ["pyinstaller -F 脚本.py", "python -m pyinstaller 脚本.py", "import pyinstaller 脚本.py", "pyinstaller --run 脚本.py"],
+      "answer": 0,
+      "explain": "PyInstaller 装好后提供命令行工具 pyinstaller，常用 pyinstaller -F 脚本.py 打成单文件（-F 是 onefile）。直接在 Python 里 import pyinstaller 不会完成打包，它需要走命令行或它的 API。",
+      "level": 2
+    },
+  {
+      "id": "q-sys-005",
+      "module": "pub-system",
+      "stem": "1 KB 等于多少字节？",
+      "options": ["1000", "1024", "8", "1024 × 1024"],
+      "answer": 1,
+      "explain": "按二进制换算，1 KB = 1024 B，1 B = 8 bit。1000 是十进制的近似值，1024×1024 是 1 MB。",
+      "level": 1
+    },
+  {
+      "id": "q-sys-006",
+      "module": "pub-system",
+      "stem": "8 bit 等于多少字节（Byte）？",
+      "options": ["1", "8", "16", "0.8"],
+      "answer": 0,
+      "explain": "1 字节 = 8 位（bit），所以 8 bit 正好是 1 Byte。位是最小单位，字节是存储的基本单位。",
+      "level": 1
+    },
+  {
+      "id": "q-sys-007",
+      "module": "pub-system",
+      "stem": "一个 4 GB 的文件，大约等于多少 MB？",
+      "options": ["4000", "4096", "4", "4096000"],
+      "answer": 1,
+      "explain": "1 GB = 1024 MB，4 GB = 4 × 1024 = 4096 MB。4000 是按十进制取整的结果，不是计算机的二进制换算。",
+      "level": 2
+    },
+  {
+      "id": "q-sys-008",
+      "module": "pub-system",
+      "stem": "计算机中负责执行指令、进行算术和逻辑运算的部件是？",
+      "options": ["存储器", "运算器", "输入设备", "控制器"],
+      "answer": 1,
+      "explain": "运算器（ALU）完成算术和逻辑运算；控制器负责取指令、发出控制信号。二者合称 CPU。",
+      "level": 1
+    },
+  {
+      "id": "q-sys-009",
+      "module": "pub-system",
+      "stem": "下列存储器中，断电后内容会丢失的是？",
+      "options": ["ROM", "RAM", "硬盘", "U 盘"],
+      "answer": 1,
+      "explain": "RAM 是易失性存储器，断电内容消失；ROM、硬盘、U 盘都是非易失的，断电后仍保存数据。",
+      "level": 1
+    },
+  {
+      "id": "q-sys-010",
+      "module": "pub-system",
+      "stem": "计算机系统中，操作系统属于？",
+      "options": ["系统软件", "应用软件", "硬件", "固件"],
+      "answer": 0,
+      "explain": "操作系统是系统软件的核心，管理硬件和软件资源；Word、微信这类才是应用软件。固件是固化在硬件里的程序。",
+      "level": 1
+    },
+  {
+      "id": "q-sys-011",
+      "module": "pub-system",
+      "stem": "十进制数 13 转换成二进制是？",
+      "options": ["1011", "1101", "1110", "1001"],
+      "answer": 1,
+      "explain": "13 = 8 + 4 + 1，对应二进制 1101。1011 是 11，1110 是 14，1001 是 9。",
+      "level": 2
+    },
+  {
+      "id": "q-sys-012",
+      "module": "pub-system",
+      "stem": "二进制数 1010 转换成十进制是？",
+      "options": ["10", "8", "12", "6"],
+      "answer": 0,
+      "explain": "1010 = 1×8 + 0×4 + 1×2 + 0×1 = 10。每一位的权值是 2 的幂。",
+      "level": 2
+    },
+  {
+      "id": "q-sys-013",
+      "module": "pub-system",
+      "stem": "下列关于 CPU 的说法，正确的是？",
+      "options": ["CPU 直接存取硬盘上的文件", "CPU 主要由运算器和控制器组成", "CPU 就是内存", "CPU 不能进行逻辑判断"],
+      "answer": 1,
+      "explain": "CPU 由运算器和控制器组成，能完成算术和逻辑运算；它不能直接读写硬盘，数据要先经过内存。",
+      "level": 1
+    },
+  {
+      "id": "q-sys-014",
+      "module": "pub-system",
+      "stem": "一个汉字在国标区位码/GB2312 编码中通常占多少字节？",
+      "options": ["1 个字节", "2 个字节", "4 个字节", "8 个字节"],
+      "answer": 1,
+      "explain": "GB2312 中一个汉字用 2 个字节表示。注意 UTF-8 中常用汉字通常占 3 个字节，这是编码方式不同导致的。",
+      "level": 2
+    },
+  {
+      "id": "q-sys-015",
+      "module": "pub-system",
+      "stem": "计算机能够直接识别和执行的语言是？",
+      "options": ["高级语言", "机器语言", "汇编语言", "自然语言"],
+      "answer": 1,
+      "explain": "机器语言是指令的二进制编码，CPU 能直接执行。汇编语言和高级语言都必须先翻译成机器语言。",
+      "level": 1
+    },
+  {
+      "id": "q-sys-016",
+      "module": "pub-system",
+      "stem": "计算机的存储体系中，存取速度最快的是？",
+      "options": ["硬盘", "内存", "CPU 内的寄存器", "U 盘"],
+      "answer": 2,
+      "explain": "速度从快到慢大致是：寄存器 > 高速缓存 > 内存 > 硬盘 > U 盘。容量则相反。",
+      "level": 2
+    },
+  {
+      "id": "q-sys-017",
+      "module": "pub-system",
+      "stem": "显示器、键盘、打印机这类设备统称为？",
+      "options": ["主机", "外部设备（I/O 设备）", "存储器", "CPU"],
+      "answer": 1,
+      "explain": "它们负责与外界交换信息，属于输入/输出设备，也叫外部设备。主机一般指 CPU 与内存。",
+      "level": 1
+    },
+  {
+      "id": "q-sys-018",
+      "module": "pub-system",
+      "stem": "把高级语言源程序整体翻译成目标代码的程序是？",
+      "options": ["解释器", "编译器", "汇编器", "链接器"],
+      "answer": 1,
+      "explain": "编译器把整个源程序翻译成目标代码后再执行；解释器逐句翻译并立即执行；汇编器处理汇编语言；链接器把多个目标文件合成可执行文件。",
+      "level": 2
+    },
+  {
+      "id": "q-ds-005",
+      "module": "pub-ds",
+      "stem": "队列的特点是？",
+      "options": ["先进先出", "后进先出", "两端都能删除", "随机存取"],
+      "answer": 0,
+      "explain": "队列只能在队尾插入、队头删除，先进先出（FIFO）。后进先出是栈；两端都能插入删除的是双端队列；顺序表才能随机存取。",
+      "level": 1
+    },
+  {
+      "id": "q-ds-006",
+      "module": "pub-ds",
+      "stem": "对一个顺序查找算法，最坏情况的比较次数是？",
+      "options": ["1", "n", "n/2", "log₂n"],
+      "answer": 1,
+      "explain": "顺序查找逐个比较，最坏要查到最后一个元素，比较 n 次；平均约 n/2 次。log₂n 是二分查找的数量级。",
+      "level": 2
+    },
+  {
+      "id": "q-ds-007",
+      "module": "pub-ds",
+      "stem": "下列排序算法中，平均时间复杂度为 O(nlog₂n) 的是？",
+      "options": ["冒泡排序", "快速排序", "简单选择排序", "顺序查找"],
+      "answer": 1,
+      "explain": "快速排序平均 O(nlog₂n)。冒泡和简单选择都是 O(n²)。顺序查找不是排序算法，而且题目里考的是排序算法的时间复杂度。",
+      "level": 2
+    },
+  {
+      "id": "q-ds-008",
+      "module": "pub-ds",
+      "stem": "在长度为 n 的顺序表中，删除第一个元素需要移动多少个元素？",
+      "options": ["0", "1", "n-1", "n"],
+      "answer": 2,
+      "explain": "删除第一个元素后，后面 n-1 个元素都要依次前移一位填上空位，移动 n-1 次。删除最后一个元素才不用移动。",
+      "level": 2
+    },
+  {
+      "id": "q-ds-009",
+      "module": "pub-ds",
+      "stem": "栈的插入和删除操作发生在？",
+      "options": ["栈底", "栈顶", "任意位置", "两端"],
+      "answer": 1,
+      "explain": "栈只能在栈顶进行插入（入栈）和删除（出栈），所以是后进先出。栈底固定不动。",
+      "level": 1
+    },
+  {
+      "id": "q-ds-010",
+      "module": "pub-ds",
+      "stem": "树中一个节点所拥有的子树的个数称为该节点的？",
+      "options": ["层次", "度", "深度", "权"],
+      "answer": 1,
+      "explain": "节点的度 = 其子树个数。树的度是所有节点度的最大值；层次是从根开始的层数编号；深度是树的最大层次。",
+      "level": 2
+    },
+  {
+      "id": "q-ds-011",
+      "module": "pub-ds",
+      "stem": "深度为 4 的满二叉树，叶子节点数是？",
+      "options": ["4", "8", "15", "7"],
+      "answer": 1,
+      "explain": "满二叉树每层节点数依次为 1、2、4、8，第 4 层全是叶子，共 8 个。总节点数是 2⁴ - 1 = 15。",
+      "level": 2
+    },
+  {
+      "id": "q-ds-012",
+      "module": "pub-ds",
+      "stem": "二分查找要求查找表必须？",
+      "options": ["有序且顺序存储", "无序且顺序存储", "有序且链式存储", "任意结构"],
+      "answer": 0,
+      "explain": "二分查找要靠下标快速定位中点，所以必须顺序存储（数组），而且元素必须有序才能比较中点后决定去哪半区。链表做不到下标访问。",
+      "level": 2
+    },
+  {
+      "id": "q-ds-013",
+      "module": "pub-ds",
+      "stem": "下列属于线性结构的是？",
+      "options": ["二叉树", "图", "栈", "集合"],
+      "answer": 2,
+      "explain": "栈是线性结构（前驱后继最多各一个）。二叉树和图都是非线性结构；集合元素之间没有确定的前后关系，也不是线性结构。",
+      "level": 1
+    },
+  {
+      "id": "q-ds-014",
+      "module": "pub-ds",
+      "stem": "冒泡排序在最好情况（已排好序并做了优化）下的比较次数数量级是？",
+      "options": ["O(1)", "O(n)", "O(n²)", "O(log₂n)"],
+      "answer": 1,
+      "explain": "加了「本轮没交换就提前结束」的优化后，已有序只需一轮 n-1 次比较，数量级 O(n)。不加优化时任何情况都是 O(n²)。",
+      "level": 3
+    },
+  {
+      "id": "q-ds-015",
+      "module": "pub-ds",
+      "stem": "在链式存储结构中，数据元素之间的逻辑关系靠什么表示？",
+      "options": ["下标", "指针", "关键字", "哈希值"],
+      "answer": 1,
+      "explain": "链式存储用指针把节点串起来，逻辑相邻不要求物理相邻。顺序存储才靠连续地址（下标）。",
+      "level": 2
+    },
+  {
+      "id": "q-ds-016",
+      "module": "pub-ds",
+      "stem": "有 n 个节点的完全二叉树，其深度（层数）约为？",
+      "options": ["n", "log₂n 向下取整再加 1", "n/2", "2n"],
+      "answer": 1,
+      "explain": "完全二叉树深度为 ⌊log₂n⌋ + 1，比如 n = 7 时深度为 3，n = 8 时深度为 4。本质是每层节点数翻倍。",
+      "level": 3
+    },
+  {
+      "id": "q-ds-017",
+      "module": "pub-ds",
+      "stem": "算法的五个特性不包括下列哪一项？",
+      "options": ["有穷性", "确定性", "可读性", "可行性"],
+      "answer": 2,
+      "explain": "算法的五个基本特性是：有穷性、确定性、可行性、有输入、有输出。可读性是评价「好算法」的标准，不是算法本身的特性。",
+      "level": 2
+    },
+  {
+      "id": "q-ds-018",
+      "module": "pub-ds",
+      "stem": "在最坏情况下，快速排序的时间复杂度是？",
+      "options": ["O(n)", "O(nlog₂n)", "O(n²)", "O(log₂n)"],
+      "answer": 2,
+      "explain": "快排每次选的基准都是最大或最小元素时（如已有序且取端点做基准），划分极不平衡，退化为 O(n²)。平均才是 O(nlog₂n)。",
+      "level": 2
+    },
+  {
+      "id": "q-se-005",
+      "module": "pub-se",
+      "stem": "软件生命周期中，最后一个阶段通常是？",
+      "options": ["维护", "测试", "编码", "需求分析"],
+      "answer": 0,
+      "explain": "软件投入使用后进入维护阶段，是生命周期中持续时间最长的一个阶段。测试、编码、需求分析都在交付之前完成。",
+      "level": 1
+    },
+  {
+      "id": "q-se-006",
+      "module": "pub-se",
+      "stem": "结构化程序设计强调的三种基本结构是顺序、选择和？",
+      "options": ["循环", "模块", "递归", "继承"],
+      "answer": 0,
+      "explain": "顺序、选择（分支）、循环是三种基本控制结构，任何复杂程序都能用它们组合表示。模块和递归属于实现技术。",
+      "level": 1
+    },
+  {
+      "id": "q-se-007",
+      "module": "pub-se",
+      "stem": "程序流程图中，表示「判断」的图形是？",
+      "options": ["矩形", "菱形", "平行四边形", "圆形"],
+      "answer": 1,
+      "explain": "菱形表示判断分支；矩形表示处理；平行四边形表示输入/输出；圆或椭圆表示起止。",
+      "level": 1
+    },
+  {
+      "id": "q-se-008",
+      "module": "pub-se",
+      "stem": "将软件划分为若干模块、每个模块只负责一个功能，体现的设计原则是？",
+      "options": ["高内聚低耦合", "模块独立性（信息隐藏）", "提高运行速度", "减少代码行数"],
+      "answer": 1,
+      "explain": "模块独立性强调每个模块完成单一功能、模块之间接口简单，从而便于开发和维护；高内聚低耦合是实现它的手段。",
+      "level": 2
+    },
+  {
+      "id": "q-se-009",
+      "module": "pub-se",
+      "stem": "按被测程序内部逻辑结构进行测试的方法称为？",
+      "options": ["黑盒测试", "白盒测试", "灰盒测试", "验收测试"],
+      "answer": 1,
+      "explain": "白盒测试依据程序的内部逻辑与路径设计用例；黑盒只看输入输出；验收测试是用户参与的确认测试。",
+      "level": 1
+    },
+  {
+      "id": "q-se-010",
+      "module": "pub-se",
+      "stem": "软件测试的目的主要是？",
+      "options": ["证明程序没有错误", "发现程序中的错误", "演示给用户看", "提高程序运行速度"],
+      "answer": 1,
+      "explain": "测试的出发点是发现错误。测试只能说明有错，无法证明无错，所以「证明没有错误」的说法不正确。",
+      "level": 1
+    },
+  {
+      "id": "q-se-011",
+      "module": "pub-se",
+      "stem": "在数据流图中，用箭头表示的元素是？",
+      "options": ["加工", "数据流", "数据存储", "外部实体"],
+      "answer": 1,
+      "explain": "箭头（带名字的线）表示数据流；圆角矩形或圆表示加工；双横线或开口矩形表示数据存储；矩形表示外部实体。",
+      "level": 2
+    },
+  {
+      "id": "q-se-012",
+      "module": "pub-se",
+      "stem": "软件详细设计常用的表示工具是？",
+      "options": ["E-R 图", "程序流程图、N-S 图、PAD 图", "数据流图", "甘特图"],
+      "answer": 1,
+      "explain": "详细设计描述模块内部算法，常用程序流程图、N-S 图、PAD 图。E-R 图是数据库设计工具；数据流图用于需求分析；甘特图用于进度管理。",
+      "level": 2
+    },
+  {
+      "id": "q-se-013",
+      "module": "pub-se",
+      "stem": "结构化分析方法的核心模型是？",
+      "options": ["数据流图", "程序流程图", "E-R 图", "状态图"],
+      "answer": 0,
+      "explain": "结构化分析（SA）用数据流图描述系统的功能与数据流动，配合数据字典。程序流程图属于详细设计，E-R 图属于数据库设计。",
+      "level": 2
+    },
+  {
+      "id": "q-se-014",
+      "module": "pub-se",
+      "stem": "软件维护中，为适应运行环境变化而进行的维护称为？",
+      "options": ["改正性维护", "适应性维护", "完善性维护", "预防性维护"],
+      "answer": 1,
+      "explain": "环境变化（换操作系统、换数据库）触发的维护是适应性维护；改 bug 是改正性维护；加功能是完善性维护。",
+      "level": 2
+    },
+  {
+      "id": "q-se-015",
+      "module": "pub-se",
+      "stem": "下列哪一项不是面向对象的特征？",
+      "options": ["封装", "继承", "多态", "自顶向下逐步求精"],
+      "answer": 3,
+      "explain": "面向对象的三大特征是封装、继承、多态。「自顶向下、逐步求精」是结构化程序设计的方法学，不是 OO 特征。",
+      "level": 2
+    },
+  {
+      "id": "q-se-016",
+      "module": "pub-se",
+      "stem": "需求分析阶段描述数据关系最常用的图形工具是？",
+      "options": ["E-R 图", "程序流程图", "N-S 图", "PAD 图"],
+      "answer": 0,
+      "explain": "需求分析要描述数据关系和处理流程：数据关系上用 E-R 图，处理流程上用数据流图。流程图、N-S 图、PAD 图都属于详细设计工具。",
+      "level": 2
+    },
+  {
+      "id": "q-se-017",
+      "module": "pub-se",
+      "stem": "对程序中某个模块内部结构完全不了解，只按接口说明设计测试用例，属于？",
+      "options": ["白盒测试", "黑盒测试", "单元测试", "静态分析"],
+      "answer": 1,
+      "explain": "只依据接口与输入输出、不关心内部结构，是黑盒测试的典型情形。单元测试也可以黑盒化，但题目问的测试方法分类是黑盒。",
+      "level": 2
+    },
+  {
+      "id": "q-se-018",
+      "module": "pub-se",
+      "stem": "软件工程中「模块间耦合度」应尽量？",
+      "options": ["越高越好", "越低越好", "保持不变", "只影响性能"],
+      "answer": 1,
+      "explain": "耦合度低意味着模块之间依赖少，修改一个模块不容易影响其他模块，符合「高内聚、低耦合」原则。",
+      "level": 1
+    },
+  {
+      "id": "q-db-005",
+      "module": "pub-db",
+      "stem": "在 E-R 图中，用椭圆表示的是？",
+      "options": ["实体", "属性", "联系", "主键"],
+      "answer": 1,
+      "explain": "E-R 图约定：矩形表示实体，椭圆表示属性，菱形表示联系。主键通常用属性名加下划线标出。",
+      "level": 1
+    },
+  {
+      "id": "q-db-006",
+      "module": "pub-db",
+      "stem": "一个实体集与另一个实体集中的多个实体有联系，且两个实体集都是「多」的关系称为？",
+      "options": ["一对一", "一对多", "多对多", "没有联系"],
+      "answer": 2,
+      "explain": "多对多是 m:n 联系，比如学生和课程；一对多是 1:n，比如班级和学生；一对一比如人和身份证。",
+      "level": 1
+    },
+  {
+      "id": "q-db-007",
+      "module": "pub-db",
+      "stem": "关系模型中，一张二维表的一行称为？",
+      "options": ["属性", "元组（记录）", "关系", "域"],
+      "answer": 1,
+      "explain": "行是元组（记录），列是属性（字段）。整张表是一个关系，「域」是属性的取值范围。",
+      "level": 2
+    },
+  {
+      "id": "q-db-008",
+      "module": "pub-db",
+      "stem": "关系数据库中，实体完整性约束规定主键必须？",
+      "options": ["非空且唯一", "可以为空", "必须是数字", "必须能自动增长"],
+      "answer": 0,
+      "explain": "实体完整性要求主键不能为空（NULL）、不能重复，这样才能唯一标识每一行。",
+      "level": 2
+    },
+  {
+      "id": "q-db-009",
+      "module": "pub-db",
+      "stem": "如果关系模式每个属性都不可再分，则说它满足？",
+      "options": ["第一范式（1NF）", "第二范式（2NF）", "第三范式（3NF）", "BCNF"],
+      "answer": 0,
+      "explain": "1NF 要求属性是原子的、不可再分（不能有「地址（省市区）」这种复合属性）。2NF 还要消除部分函数依赖，3NF 消除传递依赖。",
+      "level": 2
+    },
+  {
+      "id": "q-db-010",
+      "module": "pub-db",
+      "stem": "数据库设计过程中，把 E-R 模型转换成关系模式属于哪个阶段？",
+      "options": ["需求分析", "概念结构设计", "逻辑结构设计", "物理结构设计"],
+      "answer": 2,
+      "explain": "逻辑结构设计把概念模型（E-R 图）转换成关系模式；概念结构设计产出 E-R 图；物理结构设计决定索引和存储方式。",
+      "level": 2
+    },
+  {
+      "id": "q-db-011",
+      "module": "pub-db",
+      "stem": "数据库的三级模式中，描述全体数据逻辑结构的是？",
+      "options": ["外模式", "模式（概念模式）", "内模式", "视图"],
+      "answer": 1,
+      "explain": "模式（概念模式）描述全局逻辑结构；外模式是用户视图；内模式描述物理存储结构。",
+      "level": 2
+    },
+  {
+      "id": "q-db-012",
+      "module": "pub-db",
+      "stem": "下列 SQL 语句中，属于数据操纵语言（DML）的是？",
+      "options": ["CREATE TABLE", "DROP TABLE", "ALTER TABLE", "DELETE"],
+      "answer": 3,
+      "explain": "DML 负责操作数据：SELECT、INSERT、UPDATE、DELETE。CREATE/DROP/ALTER 是 DDL，定义和修改表结构。",
+      "level": 1
+    },
+  {
+      "id": "q-db-013",
+      "module": "pub-db",
+      "stem": "SQL 中用于按条件筛选行的子句是？",
+      "options": ["WHERE", "ORDER BY", "GROUP BY", "FROM"],
+      "answer": 0,
+      "explain": "WHERE 按条件筛选行；ORDER BY 排序；GROUP BY 分组；FROM 指定表。",
+      "level": 1
+    },
+  {
+      "id": "q-db-014",
+      "module": "pub-db",
+      "stem": "数据库设计的第一步通常是？",
+      "options": ["建立表结构", "需求分析", "编写查询", "选择数据库品牌"],
+      "answer": 1,
+      "explain": "数据库设计从需求分析开始，弄清要存哪些数据、做什么处理，然后才是概念设计、逻辑设计、物理设计。",
+      "level": 1
+    },
+  {
+      "id": "q-db-015",
+      "module": "pub-db",
+      "stem": "所谓「传递函数依赖」，指的是？",
+      "options": ["A→B 且 B→C，于是 A→C 这种依赖", "属性自己依赖自己", "主键依赖外键", "表依赖表"],
+      "answer": 0,
+      "explain": "若 X→Y、Y→Z 且 Y 不是候选键，则 X→Z 是传递依赖。3NF 要求消除非主属性对候选键的传递依赖。",
+      "level": 3
+    },
+  {
+      "id": "q-db-016",
+      "module": "pub-db",
+      "stem": "在关系模式中，外键的作用是？",
+      "options": ["唯一标识本表每一行", "引用另一张表的主键，建立表间联系", "加快查询速度", "限制表的行数"],
+      "answer": 1,
+      "explain": "外键引用另一张表的主键（或候选键），保证参照完整性；唯一标识本表行的是主键，加速查询的是索引。",
+      "level": 2
+    },
+  {
+      "id": "q-db-017",
+      "module": "pub-db",
+      "stem": "SQL 中把查询结果按某列排序的子句是？",
+      "options": ["GROUP BY", "ORDER BY", "HAVING", "JOIN"],
+      "answer": 1,
+      "explain": "ORDER BY 列名 DESC/ASC 实现排序；GROUP BY 分组；HAVING 对分组结果筛选；JOIN 连接表。",
+      "level": 1
+    },
+  {
+      "id": "q-db-018",
+      "module": "pub-db",
+      "stem": "与层次模型、网状模型相比，关系模型的显著优点是？",
+      "options": ["用二维表表示数据，概念简单、易理解", "必须用指针实现", "不支持 SQL", "只能存一条记录"],
+      "answer": 0,
+      "explain": "关系模型用二维表表示，结构简单、有严格的数学基础，并支持 SQL；层次/网状模型靠指针链接，结构复杂。",
+      "level": 2
+    }
 ]

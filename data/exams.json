@@ -5,14 +5,28 @@
       "title": "样卷 1（2027 版大纲）",
       "durationSec": 7200,
       "choiceRule": { "count": 40 },
-      "opIds": [
-        "op-basic-01",
-        "op-basic-02",
-        "op-basic-03",
-        "op-simple-01",
-        "op-simple-02",
-        "op-comp-01"
-      ]
+      "opIds": ["op-basic-01", "op-basic-02", "op-basic-03", "op-simple-01", "op-simple-02", "op-comp-01"]
+    },
+    {
+      "id": "sample-2",
+      "title": "样卷 2（按 2025 版大纲题型重编）",
+      "durationSec": 7200,
+      "choiceRule": { "count": 40 },
+      "opIds": ["op-basic-04", "op-basic-05", "op-basic-06", "op-simple-03", "op-simple-04", "op-comp-02"]
+    },
+    {
+      "id": "sample-3",
+      "title": "样卷 3（按 2025 版大纲题型重编）",
+      "durationSec": 7200,
+      "choiceRule": { "count": 40 },
+      "opIds": ["op-basic-01", "op-basic-04", "op-basic-06", "op-simple-02", "op-simple-05", "op-comp-03"]
+    },
+    {
+      "id": "sample-4",
+      "title": "样卷 4（按 2025 版大纲题型重编）",
+      "durationSec": 7200,
+      "choiceRule": { "count": 40 },
+      "opIds": ["op-basic-02", "op-basic-03", "op-basic-05", "op-simple-01", "op-simple-06", "op-comp-04"]
     }
   ]
 }

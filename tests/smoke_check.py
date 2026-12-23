@@ -239,7 +239,7 @@ def check_learn(data):
 # ---------------------------------------------------------------- 3. questions.json
 def check_questions(data, module_ids):
     check(isinstance(data, list), "questions.json: 顶层不是数组")
-    check(len(data) >= 30, "questions.json: 题数 %d，期望 >=30" % len(data))
+    check(len(data) >= 220, "questions.json: 题数 %d，期望 >=220" % len(data))
     ids = set()
     per_module = {}
     for q in data:
@@ -259,24 +259,42 @@ def check_questions(data, module_ids):
         check(bool(q.get("explain")), "questions.json: %s 缺少 explain" % qid)
     for m in ("py-basic", "py-datatype", "py-control", "py-func",
               "py-composite", "py-file", "py-design", "py-eco"):
-        check(per_module.get(m, 0) >= 3,
-              "questions.json: Python 模块 %s 只有 %d 题，期望 >=3" % (m, per_module.get(m, 0)))
+        check(per_module.get(m, 0) >= 20,
+              "questions.json: Python 模块 %s 只有 %d 题，期望 >=20" % (m, per_module.get(m, 0)))
+    for m in ("pub-system", "pub-ds", "pub-se", "pub-db"):
+        check(per_module.get(m, 0) >= 10,
+              "questions.json: 公共基础模块 %s 只有 %d 题，期望 >=10" % (m, per_module.get(m, 0)))
     pub = sum(per_module.get(m, 0) for m in
               ("pub-system", "pub-ds", "pub-se", "pub-db"))
-    check(pub >= 8, "questions.json: 公共基础 %d 题，期望 >=8" % pub)
+    check(pub >= 40, "questions.json: 公共基础 %d 题，期望 >=40" % pub)
+    levels = {}
+    for q in data:
+        lv = q.get("level")
+        if lv is not None:
+            check(lv in (1, 2, 3), "questions.json: %s 的 level 非法 %r" % (q.get("id"), lv))
+            levels[lv] = levels.get(lv, 0) + 1
+    print("      题库分布（共 %d 题）：" % len(data))
+    for m in sorted(per_module):
+        print("        %-14s %d" % (m, per_module[m]))
+    print("      level 分层：%s（未标注 %d 题）"
+          % (", ".join("%d=%d" % (k, levels[k]) for k in sorted(levels)), len(data) - sum(levels.values())))
     return ids
 
 
 
 # ---------------------------------------------------------------- 3b. 带代码的题实际跑一遍
 STEM_CODE_RE = re.compile(r"```[a-z]*\n(.*?)```", re.S)
+NO_OUTPUT_OPT = "什么都不输出"
 
 
 def check_stem_code_runs(data):
     """题干里带围栏代码的题：实际执行代码，核对 answer 下标对应的选项。
 
-    只比对「选项文本去掉空白后与程序输出完全一致」的情形；选项是「A、C 两行」
-    这类描述性文字的题无法自动比对，跳过并打印提示。
+    比对口径：
+      - 选项文本与实跑 stdout 逐字一致（或空白折叠后一致）；
+      - 选项是字面串「什么都不输出」且实跑 stdout 为空；
+      - 选项是「A、C 两行」「输出 6 行」这类纯描述文本 -> 计入 skipped，打印出来供人工复核。
+    其余不一致一律判失败。
     """
     ran = 0
     skipped = []
@@ -290,7 +308,8 @@ def check_stem_code_runs(data):
             continue
         proc = subprocess.run([sys.executable, "-X", "utf8", "-c", code],
                               input="", capture_output=True, text=True,
-                              encoding="utf-8", timeout=20)
+                              encoding="utf-8", timeout=20,
+                              cwd=os.path.join(ROOT, "tests"))
         if proc.returncode != 0:
             check(False, "questions.json: %s 题干代码本身跑不通: %s"
                   % (q["id"], (proc.stderr or "")[-200:]))
@@ -304,12 +323,17 @@ def check_stem_code_runs(data):
         opt_norm = re.sub(r"\s+", " ", opt).strip()
         if squashed == opt_norm or squashed.replace("\n", " ").strip() == opt_norm:
             continue
-        if any(ch in opt for ch in ("两行", "行共", "没有输出")):
-            skipped.append(q["id"] + "(描述性选项)")
+        if got == "" and opt == NO_OUTPUT_OPT:
+            continue
+        # 选项里用字面量 \n 表示换行、其余字符逐字一致，也算通过
+        if opt.replace("\\n", "\n") == got:
+            continue
+        if re.search(r"\d+\s*[行次]", opt) or "、" in opt or "两行" in opt:
+            skipped.append(q["id"] + "(描述性选项，需人工复核)")
             continue
         check(False, "questions.json: %s 标注答案与实跑不符\n  实际输出: %r\n  选项文本: %r"
               % (q["id"], got, opt))
-    print("      题干代码实跑 %d 题，跳过 %d 题：%s"
+    print("      题干代码实跑 %d 题，描述性/需 stdin 跳过 %d 题：%s"
           % (ran, len(skipped), ", ".join(skipped) if skipped else "无"))
 
 
@@ -376,28 +400,60 @@ def check_ops(data, exec_refs=True):
                 want = norm(tc.get("expect", ""))
                 check(got == want, "ops.json: %s 第 %d 组输出不符\n  期望: %r\n  实际: %r"
                       % (oid, i + 1, want, got))
-    check(kinds.get("basic", 0) >= 3, "ops.json: basic 题 %d，期望 >=3" % kinds.get("basic", 0))
-    check(kinds.get("simple", 0) >= 2, "ops.json: simple 题 %d，期望 >=2" % kinds.get("simple", 0))
-    check(kinds.get("comprehensive", 0) >= 1,
-          "ops.json: comprehensive 题 %d，期望 >=1" % kinds.get("comprehensive", 0))
+    check(kinds.get("basic", 0) >= 6, "ops.json: basic 题 %d，期望 >=6" % kinds.get("basic", 0))
+    check(kinds.get("simple", 0) >= 6, "ops.json: simple 题 %d，期望 >=6" % kinds.get("simple", 0))
+    check(kinds.get("comprehensive", 0) >= 6,
+          "ops.json: comprehensive 题 %d，期望 >=6" % kinds.get("comprehensive", 0))
+    check(len(data) >= 18, "ops.json: 题数 %d，期望 >=18" % len(data))
+    # 每题至少 2 组测试（1 正常 + 1 边界）
+    for op in data:
+        check(len(op.get("tests") or []) >= 2,
+              "ops.json: %s 测试用例只有 %d 组，期望 >=2" % (op.get("id"), len(op.get("tests") or [])))
+        check(op.get("type") != "turtle" and "turtle" not in (op.get("title") or ""),
+              "ops.json: %s 是 turtle 画图题，无法自动判分" % op.get("id"))
     return ids
 
 
 # ---------------------------------------------------------------- 5. exams.json
-def check_exams(data, op_ids):
+def check_exams(data, op_ids, ops_by_id=None):
     papers = data.get("papers")
-    check(isinstance(papers, list) and len(papers) >= 1, "exams.json: 没有试卷")
+    check(isinstance(papers, list) and len(papers) >= 4, "exams.json: 试卷 %d 张，期望 >=4" % len(papers or []))
+    ops_by_id = ops_by_id or {}
+    seen_sets = []
     for p in papers or []:
-        check(bool(p.get("id")), "exams.json: 试卷缺少 id")
+        pid = p.get("id")
+        check(bool(pid), "exams.json: 试卷缺少 id")
+        if pid and pid != "sample-1":
+            check(p.get("durationSec") == 7200,
+                  "exams.json: %s 的 durationSec 是 %r，期望 7200" % (pid, p.get("durationSec")))
+            title = p.get("title") or ""
+            check("押题" not in title and "真题" not in title,
+                  "exams.json: %s 的 title 自称真题/押题：%r" % (pid, title))
         check(isinstance(p.get("durationSec"), int) and p["durationSec"] > 0,
-              "exams.json: %s 的 durationSec 非法" % p.get("id"))
+              "exams.json: %s 的 durationSec 非法" % pid)
         rule = p.get("choiceRule") or {}
         check(isinstance(rule.get("count"), int) and 15 <= rule["count"] <= 60,
-              "exams.json: %s 的 choiceRule.count 非法" % p.get("id"))
+              "exams.json: %s 的 choiceRule.count 非法" % pid)
+        if pid and pid != "sample-1":
+            check(rule.get("count") == 40, "exams.json: %s 的 choiceRule.count 不是 40" % pid)
         oids = p.get("opIds") or []
-        check(len(oids) >= 1, "exams.json: %s 没有操作题" % p.get("id"))
+        check(len(oids) == 6, "exams.json: %s 的操作题 %d 道，期望 6" % (pid, len(oids)))
+        check(len(set(oids)) == len(oids), "exams.json: %s 的 opIds 有重复" % pid)
         for oid in oids:
-            check(oid in op_ids, "exams.json: %s 引用了不存在的 opId %s" % (p.get("id"), oid))
+            check(oid in op_ids, "exams.json: %s 引用了不存在的 opId %s" % (pid, oid))
+        if pid and pid != "sample-1":
+            # 每卷至少 3 basic + 2 simple + 1 comprehensive，且合计 60 分
+            got_types = [ops_by_id[o].get("type") for o in oids if o in ops_by_id]
+            total = sum(ops_by_id[o].get("score", 0) for o in oids if o in ops_by_id)
+            check(got_types.count("basic") >= 3, "exams.json: %s 的 basic 题只有 %d 道" % (pid, got_types.count("basic")))
+            check(got_types.count("simple") >= 2, "exams.json: %s 的 simple 题只有 %d 道" % (pid, got_types.count("simple")))
+            check(got_types.count("comprehensive") >= 1, "exams.json: %s 的 comprehensive 题只有 %d 道" % (pid, got_types.count("comprehensive")))
+            check(total == 60, "exams.json: %s 的操作题分值合计 %s，期望 60" % (pid, total))
+        seen_sets.append(frozenset(oids))
+    # 不同卷的 op 组合不能完全相同
+    if len(seen_sets) > 1:
+        check(len(set(seen_sets)) == len(seen_sets),
+              "exams.json: 存在完全相同的 opIds 组合")
 
 
 def exam_paper_ids(data):
@@ -438,13 +494,15 @@ def main():
 
         ops = load_json("ops.json")
         op_ids = check_ops(ops, exec_refs=True)
-        check(sum(o["score"] for o in ops) == 60,
-              "ops.json: 操作题总分 %s，期望 60（与选择 40 分合计满分 100）"
-              % sum(o["score"] for o in ops))
+        # 每题都得回了真结果：12 道新题 + 原有 6 道，reference 必须全部跑通自己的 tests
+        print("      操作题分类：basic=%d simple=%d comprehensive=%d"
+              % (sum(1 for o in ops if o.get("type") == "basic"),
+                 sum(1 for o in ops if o.get("type") == "simple"),
+                 sum(1 for o in ops if o.get("type") == "comprehensive")))
         print("[4/6] ops.json schema + 参考答案自测完成（%d 题）" % len(ops))
 
         exams = load_json("exams.json")
-        check_exams(exams, op_ids)
+        check_exams(exams, op_ids, {o["id"]: o for o in ops})
         check_schedule(schedule, module_ids, op_ids, exam_paper_ids(exams))
         print("[5/6] exams.json + schedule.json（75 天计划）schema 检查完成")
 
