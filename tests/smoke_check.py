@@ -192,6 +192,12 @@ def check_pages(port):
         check("'vendor/pyodide/'" in src, "pyodide-run.js 没有把 vendor/pyodide/ 作为首选源")
         check("gcore.jsdelivr.net" in src and "unpkg.com" in src,
               "pyodide-run.js 缺少 CDN 回退源（gcore / unpkg）")
+        # 国内镜像必须排在本地 vendor 源之前，且标准库走 stdLibURL 指向 unpkg
+        check("registry.npmmirror.com" in src and
+              src.index("registry.npmmirror.com") < src.index("index: PYODIDE_INDEX_URL"),
+              "pyodide-run.js 未把 registry.npmmirror.com 国内镜像排在 vendor/pyodide/ 之前")
+        check("stdLibURL" in src and "https://unpkg.com/pyodide@0.27.2/python_stdlib.zip" in src,
+              "pyodide-run.js 缺少 stdLibURL（应指向 unpkg 上的 python_stdlib.zip）")
     except OSError as e:
         check(False, "读取 js/pyodide-run.js 失败: %s" % e)
 

@@ -1,6 +1,6 @@
 /* pyodide-run.js — Pyodide 懒加载封装
  * 只有真正点「运行 / 判分」时才加载 Pyodide；首屏零外部请求。
- * 优先用本仓库自带的 vendor/pyodide/（实测 ~2s 就绪），失败再依次回退 CDN。
+ * 优先国内镜像（registry.npmmirror.com），其次本仓库自带的 vendor/pyodide/，失败再依次回退 CDN。
  * 对外：PyRunner.ensure() / PyRunner.run(code, stdinText) / PyRunner.isReady()
  */
 (function (global) {
@@ -9,6 +9,8 @@
   // 换源只改这个列表：indexURL 必须以 / 结尾
   var PYODIDE_INDEX_URL = 'vendor/pyodide/';
   var PYODIDE_SOURCES = [
+    // 国内镜像缺 python_stdlib.zip（451），标准库单独指向 unpkg
+    { label: '国内镜像', index: 'https://registry.npmmirror.com/pyodide/0.27.2/files/', stdLib: 'https://unpkg.com/pyodide@0.27.2/python_stdlib.zip' },
     { label: '本地内置引擎', index: PYODIDE_INDEX_URL },
     { label: '备用源 1', index: 'https://gcore.jsdelivr.net/pyodide/v0.27.2/full/' },
     { label: '备用源 2', index: 'https://unpkg.com/pyodide@0.27.2/' }
@@ -44,17 +46,19 @@
       if (onStatus && !pyodide) onStatus('正在加载 Python 运行环境…');
       return loadPromise;
     }
-    if (onStatus) onStatus('正在加载 Python 运行环境（本地引擎，首次约 14MB，之后走缓存）…');
+    if (onStatus) onStatus('正在加载 Python 运行环境（首次约 14MB，之后走缓存）…');
 
     var chain = Promise.resolve(null);
     PYODIDE_SOURCES.forEach(function (src, i) {
       chain = chain.then(function (done) {
         if (done) return done;
-        if (i > 0 && onStatus) onStatus('本地引擎不可用，正在尝试' + src.label + '…');
+        if (i > 0 && onStatus) onStatus('当前源不可用，正在尝试' + src.label + '…');
         return loadScriptOnce(src.index)
           .then(function () {
             if (onStatus) onStatus('正在初始化 Python（' + src.label + '）…');
-            return global.loadPyodide({ indexURL: src.index });
+            var opts = { indexURL: src.index };
+            if (src.stdLib) opts.stdLibURL = src.stdLib;
+            return global.loadPyodide(opts);
           })
           .catch(function (err) {
             if (i === PYODIDE_SOURCES.length - 1) {
